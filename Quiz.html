@@ -1,0 +1,1051 @@
+<title>آزمون علوم نهم</title>
+<meta name="claude:search" content="آزمون تعاملی فارسی علوم نهم که برای هر یک از هفت فصل ابتدا ۲۰ نکتهٔ آموزشی می‌دهد و سپس آزمون همان فصل با سوال‌های آسان و متوسط، سوال‌های جور کردنی و کارت‌های حافظه. با پاسخ درست صدای تشویق پخش می‌شود و در پایان کارنامه با نمره از ۲۰، نقاط قوت و ضعف دانش‌آموز نمایش داده می‌شود. طراح سوال فهیمه قاسمی، دبیرستان حلیمه سعدیه. ظاهر کاشی‌کاری لاجوردی و فیروزه‌ای با خط نستعلیق.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&family=Vazirmatn:wght@400;500;700&display=swap">
+<style>
+/* Layout concept: one ivory tile-framed card on a lapis lattice wall; nastaliq only for headings, Vazirmatn for everything read quickly. */
+:root{
+  --lapis:#0c1f4a; --lapis-2:#143071; --lapis-3:#2a55b8;
+  --turq:#19b3a3; --turq-d:#0b7f78; --turq-l:#c4f1ea;
+  --gold:#d8a93b; --gold-l:#f3dc91; --gold-d:#8f6a14;
+  --ivory:#fbf8ee; --paper-2:#f1ebd8; --ink:#1b2347; --ink-2:#4b557a; --line:#ded5b8;
+  --ok:#17895a; --ok-bg:#dcf4e6; --bad:#b83a35; --bad-bg:#fbe3e0;
+  --nast:'Noto Nastaliq Urdu','Aref Ruqaa','Amiri','Scheherazade New',serif;
+  --body:'Vazirmatn','Tahoma','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{color-scheme:light}
+body{
+  margin:0;
+  padding-block:18px 28px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  font-family:var(--body); font-size:16px; line-height:1.8; color:var(--ivory);
+  background-color:var(--lapis);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.075' stroke-width='1.2'%3E%3Crect x='22' y='22' width='44' height='44'/%3E%3Crect x='22' y='22' width='44' height='44' transform='rotate(45 44 44)'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Cpath d='M0 0L22 22M88 0L66 22M0 88L22 66M88 88L66 66'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(1200px 600px at 50% -10%, #1d4296 0%, rgba(29,66,150,0) 60%),
+    linear-gradient(180deg, #0c1f4a 0%, #08163a 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+}
+.app{max-width:880px; margin:0 auto; display:flex; flex-direction:column; gap:14px}
+button{font-family:inherit; font-size:inherit; cursor:pointer}
+:focus-visible{outline:3px solid var(--gold-l); outline-offset:2px}
+
+/* header */
+.top{display:flex; align-items:center; gap:14px; padding:4px 2px}
+.emblem{flex:none; width:54px; height:54px}
+.top h1{margin:0; font-family:var(--nast); font-weight:600; font-size:clamp(26px,5.4vw,40px); line-height:2; color:var(--gold-l); text-shadow:0 2px 0 rgba(0,0,0,.25); padding-block:.1em}
+.top p{margin:0; font-size:13px; color:#b9c6ea}
+.titlebox{min-width:0}
+
+/* hud */
+.hud{display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:10px 14px; background:rgba(255,255,255,.07); border:1px solid rgba(243,220,145,.35); border-radius:6px}
+.hud .meta{display:flex; gap:10px; align-items:center; flex:1 1 auto; min-width:0; flex-wrap:wrap; font-size:14px}
+.pill{display:inline-flex; align-items:center; gap:6px; padding:1px 12px; border-radius:99px; font-size:13px; font-weight:500; white-space:nowrap}
+.pill.easy{background:var(--turq-l); color:#06534e}
+.pill.med{background:var(--gold-l); color:#5d4207}
+.pill.score{background:rgba(0,0,0,.28); color:var(--gold-l)}
+.bar{flex:1 1 100%; height:7px; border-radius:99px; background:rgba(0,0,0,.32); overflow:hidden}
+.bar i{display:block; height:100%; background:linear-gradient(90deg,var(--gold-d),var(--gold),var(--gold-l)); border-radius:99px; transition:width .5s ease}
+.iconbtn{width:38px; height:38px; display:grid; place-items:center; border-radius:50%; border:1px solid rgba(243,220,145,.5); background:rgba(0,0,0,.25); color:var(--gold-l); padding:0}
+.iconbtn[aria-pressed="false"]{color:#8f9cc4; border-color:rgba(255,255,255,.2)}
+.iconbtn svg{width:20px; height:20px}
+
+/* card */
+.card{
+  position:relative; color:var(--ink); background:var(--ivory); border-radius:6px;
+  border:2px solid var(--gold);
+  box-shadow:inset 0 0 0 6px var(--ivory), inset 0 0 0 7px rgba(216,169,59,.65), 0 18px 40px rgba(0,0,0,.35);
+  padding:30px clamp(18px,4vw,38px) 28px;
+}
+.card.enter{animation:rise .45s ease both}
+@keyframes rise{from{opacity:0; transform:translateY(12px)}to{opacity:1; transform:none}}
+.corner{position:absolute; width:22px; height:22px; color:var(--gold-d); opacity:.8}
+.corner.tr{top:9px; right:9px}.corner.tl{top:9px; left:9px; transform:scaleX(-1)}
+.corner.br{bottom:9px; right:9px; transform:scaleY(-1)}.corner.bl{bottom:9px; left:9px; transform:scale(-1)}
+
+h2.nast, h3.nast{font-family:var(--nast); font-weight:600; color:var(--lapis-2); margin:0; line-height:2.1; padding-block:.15em}
+h2.nast{font-size:clamp(26px,5vw,36px)}
+h3.nast{font-size:22px}
+.lead{color:var(--ink-2); margin:0 0 14px}
+.chips{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px}
+.chip{font-size:12.5px; padding:2px 11px; border-radius:99px; border:1px solid var(--line); color:var(--ink-2); background:var(--paper-2)}
+.qtext{font-size:clamp(18px,3.2vw,22px); font-weight:500; line-height:2; margin:0 0 18px; color:var(--ink)}
+
+/* options */
+.opts{display:grid; gap:11px}
+.opt{
+  display:flex; align-items:center; gap:12px; text-align:right; width:100%;
+  padding:12px 14px; border-radius:10px; border:2px solid var(--line); background:#fff; color:var(--ink);
+  font-size:16.5px; line-height:1.7; transition:transform .12s, border-color .15s, background .15s;
+}
+.opt:hover:not(:disabled){border-color:var(--turq); background:#f4fffd; transform:translateX(-3px)}
+.opt .bd{flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-size:14px; font-weight:700; background:var(--lapis-2); color:var(--gold-l)}
+.opt .tx{flex:1 1 auto; min-width:0}
+.opt.ok{border-color:var(--ok); background:var(--ok-bg)}
+.opt.ok .bd{background:var(--ok); color:#fff}
+.opt.bad{border-color:var(--bad); background:var(--bad-bg); animation:shake .4s}
+.opt.bad .bd{background:var(--bad); color:#fff}
+.opt:disabled{cursor:default}
+.opt.dim{opacity:.55}
+@keyframes shake{20%,60%{transform:translateX(7px)}40%,80%{transform:translateX(-7px)}}
+
+.fb{margin-top:18px; padding:14px 16px; border-radius:8px; border-right:5px solid var(--ok); background:var(--ok-bg); color:#0f4d33}
+.fb.bad{border-color:var(--bad); background:var(--bad-bg); color:#6e1f1b}
+.fb strong{display:block; font-size:18px; margin-bottom:2px}
+.fb p{margin:0; font-size:15px}
+.actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; justify-content:flex-start}
+.btn{
+  border:0; border-radius:8px; padding:11px 26px; font-weight:700; font-size:16px;
+  background:linear-gradient(180deg,var(--gold-l),var(--gold)); color:#3d2c05; box-shadow:0 3px 0 var(--gold-d);
+  transition:transform .1s, box-shadow .1s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(2px); box-shadow:0 1px 0 var(--gold-d)}
+.btn.alt{background:#fff; color:var(--lapis-2); border:2px solid var(--lapis-2); box-shadow:0 3px 0 rgba(20,48,113,.35)}
+.btn.sm{padding:7px 16px; font-size:14px}
+
+/* sparkle */
+.spark{position:absolute; inset:0; pointer-events:none; overflow:hidden; border-radius:6px}
+.spark b{position:absolute; width:9px; height:9px; background:var(--gold); transform:rotate(45deg); animation:fly 1s ease-out forwards; opacity:0}
+@keyframes fly{0%{opacity:1; transform:translate(0,0) rotate(45deg) scale(1)}100%{opacity:0; transform:translate(var(--dx),var(--dy)) rotate(225deg) scale(.3)}}
+
+/* start */
+.hero{display:grid; gap:18px}
+.field{display:grid; gap:6px}
+.field label{font-weight:700; color:var(--lapis-2)}
+.field input{font:inherit; font-size:17px; padding:12px 14px; border-radius:8px; border:2px solid var(--line); background:#fff; color:var(--ink); width:100%}
+.field input:focus{border-color:var(--turq); outline:none; box-shadow:0 0 0 3px var(--turq-l)}
+.rules{display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); margin:0; padding:0; list-style:none}
+.rules li{padding:12px 14px; background:var(--paper-2); border-radius:8px; border:1px solid var(--line); font-size:14.5px; line-height:1.8}
+.rules b{display:block; color:var(--lapis-2); font-size:15.5px}
+
+/* matching */
+.mgrid{display:grid; grid-template-columns:1fr 1fr; gap:12px 22px; align-items:stretch}
+.mcol{display:grid; gap:10px; align-content:start}
+.mcol h4{margin:0 0 2px; font-size:13px; color:var(--ink-2); font-weight:500}
+.mi{
+  text-align:right; padding:10px 12px; border-radius:9px; border:2px solid var(--line); background:#fff; color:var(--ink);
+  font-size:15px; line-height:1.7; min-height:52px; display:flex; align-items:center; gap:8px; transition:border-color .15s, background .15s, transform .12s;
+}
+.mi:hover:not(:disabled){border-color:var(--turq)}
+.mi.sel{border-color:var(--lapis-3); background:#eaf0ff; transform:scale(1.02)}
+.mi.wrong{border-color:var(--bad); background:var(--bad-bg); animation:shake .4s}
+.mi.done{cursor:default}
+.mi .no{flex:none; min-width:24px; height:24px; border-radius:50%; background:rgba(0,0,0,.14); display:none; place-items:center; font-size:12px; font-weight:700}
+.mi.done .no{display:grid}
+.mi[data-c="0"].done{background:#d3f3ee; border-color:#25a99b}
+.mi[data-c="1"].done{background:#fbebbd; border-color:#c99a2a}
+.mi[data-c="2"].done{background:#e6dcff; border-color:#7c63c9}
+.mi[data-c="3"].done{background:#ffdbe0; border-color:#d0576a}
+.mi[data-c="4"].done{background:#dcefc9; border-color:#6f9e3d}
+.mi:disabled:not(.done){opacity:.6}
+.tally{display:flex; gap:14px; flex-wrap:wrap; font-size:14px; color:var(--ink-2); margin:6px 0 0}
+
+/* memory */
+.timer{display:flex; align-items:center; gap:14px; padding:10px 14px; background:#fff6dc; border:1px solid var(--gold); border-radius:8px; margin-bottom:14px; font-weight:500}
+.timer .num{font-size:30px; font-weight:700; color:var(--gold-d); min-width:46px; text-align:center; font-variant-numeric:tabular-nums}
+.mem{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; perspective:900px}
+.mcard{position:relative; aspect-ratio:1/0.82; border:0; background:none; padding:0; min-width:0}
+.mc-in{position:absolute; inset:0; transform-style:preserve-3d; transition:transform .5s}
+.mcard.up .mc-in{transform:rotateY(180deg)}
+.mc-face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:9px; display:grid; place-items:center; text-align:center; padding:6px; line-height:1.55}
+.mc-back{
+  background-color:var(--lapis-2); border:2px solid var(--gold);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23f3dc91' stroke-opacity='.55' stroke-width='1.3'%3E%3Crect x='11' y='11' width='22' height='22'/%3E%3Crect x='11' y='11' width='22' height='22' transform='rotate(45 22 22)'/%3E%3C/g%3E%3C/svg%3E");
+}
+.mc-front{transform:rotateY(180deg); font-size:14.5px; font-weight:500; border:2px solid transparent}
+.mc-front.t{background:var(--lapis-2); color:var(--gold-l); font-weight:700}
+.mc-front.m{background:#fff6dc; color:var(--ink); border-color:var(--gold)}
+.mcard.hit .mc-front{border-color:var(--ok); box-shadow:0 0 0 3px rgba(23,137,90,.35)}
+.mcard.hit .mc-front.t{background:var(--ok); color:#fff}
+.mcard.hit .mc-front.m{background:var(--ok-bg)}
+
+/* result */
+.res-head{text-align:center; display:grid; gap:2px; justify-items:center}
+.res-head .nm{font-size:19px; font-weight:700; color:var(--ink)}
+.res-head .dt{font-size:13px; color:var(--ink-2)}
+.ring{position:relative; width:176px; height:176px; margin:6px auto 0}
+.ring svg{width:100%; height:100%; transform:rotate(-90deg)}
+.ring .val{position:absolute; inset:0; display:grid; place-content:center; text-align:center}
+.ring .big{font-family:var(--nast); font-size:50px; line-height:1.7; color:var(--lapis-2); font-weight:600}
+.ring .of{font-size:13px; color:var(--ink-2); margin-top:-4px}
+.grade{display:inline-block; margin-top:6px; padding:3px 20px; border-radius:99px; background:var(--lapis-2); color:var(--gold-l); font-weight:700}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:18px 0}
+.stat{background:var(--paper-2); border:1px solid var(--line); border-radius:8px; padding:10px 12px; text-align:center}
+.stat b{display:block; font-size:20px; color:var(--lapis-2); font-variant-numeric:tabular-nums}
+.stat span{font-size:13px; color:var(--ink-2)}
+.sec{margin-top:22px}
+.rows{display:grid; gap:11px; margin-top:6px}
+.row{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1.6fr) 74px; align-items:center; gap:12px; font-size:14.5px}
+.row .lbl{min-width:0}
+.track{height:12px; border-radius:99px; background:#e8e1c9; overflow:hidden}
+.track i{display:block; height:100%; border-radius:99px; width:0; transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.row .pc{font-weight:700; font-variant-numeric:tabular-nums; text-align:left}
+.tag{display:inline-block; font-size:11.5px; padding:0 8px; border-radius:99px; margin-inline-start:6px; font-weight:700}
+.tag.s{background:var(--ok-bg); color:var(--ok)} .tag.w{background:var(--bad-bg); color:var(--bad)} .tag.n{background:#e9ecfa; color:var(--lapis-3)}
+.two{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:22px}
+.box{border-radius:8px; padding:14px 16px; border:1px solid var(--line); background:#fff}
+.box.s{border-top:4px solid var(--ok)} .box.w{border-top:4px solid var(--bad)}
+.box h3{margin:0 0 6px; font-size:16.5px}
+.box.s h3{color:var(--ok)} .box.w h3{color:var(--bad)}
+.box ul{margin:0; padding:0 18px 0 0; font-size:14.5px; line-height:1.9}
+.fbk{margin-top:22px; padding:16px 18px; background:#fff6dc; border:1px solid var(--gold); border-radius:8px; font-size:15.5px}
+.seal{margin-top:24px; padding-top:16px; border-top:2px double var(--gold); display:flex; gap:12px; align-items:center; justify-content:center; flex-wrap:wrap; text-align:center; color:var(--lapis-2); font-weight:500}
+.seal svg{width:34px; height:34px; color:var(--gold-d); flex:none}
+.copybox{width:100%; min-height:150px; margin-top:12px; font:inherit; font-size:13.5px; padding:10px; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink)}
+.toast{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(20px + env(safe-area-inset-bottom,0px)); background:var(--ink); color:var(--gold-l); padding:9px 20px; border-radius:99px; font-size:14px; z-index:30; box-shadow:0 8px 24px rgba(0,0,0,.4)}
+canvas.confetti{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:20}
+.foot{text-align:center; color:#b9c6ea; font-size:13.5px; padding:6px 0}
+.foot b{color:var(--gold-l); font-weight:500}
+
+/* chapters */
+.tiles{list-style:none; margin:8px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px}
+.tile{display:flex; align-items:center; gap:12px; width:100%; text-align:right; padding:10px 12px; border-radius:10px; border:2px solid var(--line); background:#fff; color:var(--ink); transition:border-color .15s, transform .12s}
+.tile:hover{border-color:var(--turq); transform:translateY(-2px)}
+.tile.done{border-color:var(--ok); background:#f2fbf6}
+.tile .tno{flex:none; width:42px; height:42px; border-radius:50%; display:grid; place-items:center; background:var(--lapis-2); color:var(--gold-l); font-family:var(--nast); font-size:22px; line-height:1; padding-top:6px}
+.tile.done .tno{background:var(--ok)}
+.tile .tt{min-width:0; display:grid}
+.tile .tt b{font-size:15px; line-height:1.6}
+.tile .tt small{font-size:12.5px; color:var(--ink-2)}
+.btn:disabled{opacity:.45; cursor:not-allowed; transform:none}
+.note{position:relative; background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px 20px 22px; margin-top:10px; min-height:190px}
+.nbadge{position:absolute; top:-16px; right:18px; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:var(--lapis-2); color:var(--gold-l); border:2px solid var(--gold); font-weight:700; font-size:16px}
+.note h2.nast{font-size:clamp(22px,4.4vw,30px); margin-top:8px}
+.ntext{margin:6px 0 0; font-size:clamp(16.5px,2.8vw,19px); line-height:2.1; color:var(--ink)}
+.bar.light{background:#e8e1c9; margin-bottom:4px}
+.dots{display:flex; flex-wrap:wrap; gap:6px; margin-top:16px}
+.dots button{width:30px; height:30px; border-radius:50%; border:1.5px solid var(--line); background:#fff; color:var(--ink-2); font-size:12px; padding:0}
+.dots button.seen{background:var(--turq-l); border-color:var(--turq); color:#06534e}
+.dots button.on{background:var(--lapis-2); border-color:var(--lapis-2); color:var(--gold-l); font-weight:700}
+.actions.nav .sm{margin-inline-start:auto}
+.rev{list-style:none; margin:8px 0 0; padding:0; display:grid; gap:10px}
+.rev li{display:grid; gap:4px; padding:10px 14px; border-radius:8px; background:#fff; border:1px solid var(--line); border-right:4px solid var(--bad)}
+.rev .rq{font-weight:500}
+.rev .ra{font-size:14px; color:var(--ok)}
+.rev .btn{justify-self:start}
+.row.off{grid-template-columns:1fr; opacity:.6}
+
+@media (max-width:640px){
+  .mem{grid-template-columns:repeat(3,1fr); gap:8px}
+  .mc-front{font-size:13px}
+  .mgrid{gap:10px 12px}
+  .mi{font-size:14px; padding:9px 9px}
+  .two{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr 66px; gap:6px 10px}
+  .row .track{grid-column:1/-1; order:3}
+  .card{padding-inline:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important}
+}
+</style>
+
+<div class="app" lang="fa" dir="rtl" id="app">
+  <header class="top">
+    <svg class="emblem" viewBox="0 0 60 60" aria-hidden="true">
+      <g fill="none" stroke="#f3dc91" stroke-width="2">
+        <rect x="12" y="12" width="36" height="36" fill="#143071"/>
+        <rect x="12" y="12" width="36" height="36" transform="rotate(45 30 30)" fill="#1d4296"/>
+        <circle cx="30" cy="30" r="9" fill="#19b3a3"/>
+        <circle cx="30" cy="30" r="3.5" fill="#f3dc91" stroke="none"/>
+      </g>
+    </svg>
+    <div class="titlebox">
+      <h1>آزمون علوم نهم</h1>
+      <p>نکته‌های آموزشی و آزمون جداگانهٔ هر فصل</p>
+    </div>
+  </header>
+  <div id="hud" hidden></div>
+  <main id="stage"></main>
+  <footer class="foot">طراح سوال: <b>فهیمه قاسمی</b> · دبیرستان حلیمه سعدیه</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ------------------------------------------------------------------ data */
+var LV = {easy:'آسان', med:'متوسط'};
+var LETTERS = ['الف','ب','ج','د'];
+var CHAPTERS = {}, CH = {};
+function Q(level, n, q, opts, why){ return {type:'mcq', level:level, n:n, q:q, opts:opts, a:0, why:why, max:level==='easy'?1:2}; }
+function T(level, n, q, truth, why){ var s = Q(level, n, q, ['درست','نادرست'], why); s.a = truth ? 0 : 1; s.fixed = true; return s; }
+function MATCH(title, pairs){ return {type:'match', level:'easy', title:title, w:0.75, pairs:pairs.map(function(p){ return {t:p[0], m:p[1]}; })}; }
+function MEM(title, pairs){ return {type:'memory', level:'med', title:title, w:1, study:15, pairs:pairs.map(function(p){ return {t:p[0], m:p[1]}; })}; }
+function C(c, name, blurb, notes, quiz){
+  quiz.forEach(function(s){ s.ch = c; if(s.pairs) s.pairs.forEach(function(p){ p.ch = c; }); });
+  CHAPTERS[c] = {name:name, blurb:blurb, notes:notes, quiz:quiz}; CH[c] = name;
+}
+var QN = 8, CMAX = 16, ALLMAX = 112;
+
+C(1,'مواد و نقش آن‌ها در زندگی','مواد پیرامون ما، فلزها و نافلزها، واکنش‌پذیری، عنصرهای مهم و بسپارها.',[
+['مواد پیرامون ما','همهٔ چیزهایی که اطراف ما می‌بینیم از مواد گوناگون ساخته شده‌اند. بشر از دیرباز مواد را بر اساس ویژگی‌هایشان شناخته و به کار برده است.'],
+['ماده خالص و مخلوط','ماده خالص فقط یک نوع ماده دارد؛ مخلوط از دو یا چند ماده تشکیل شده است. بیشتر مواد پیرامون ما مخلوط‌اند.'],
+['فلز و نافلز','عنصرها را به دو دستهٔ فلز و نافلز تقسیم می‌کنند. فلزها معمولاً براق‌اند، جریان برق و گرما را خوب عبور می‌دهند و چکش‌خوارند. نیتروژن نمونه‌ای از نافلزهاست.'],
+['کاربرد فلزها','از فلزها برای ساختن ابزار، ظرف، سیم برق، ساختمان و وسایل نقلیه استفاده می‌شود؛ زیرا استحکام و رسانایی خوبی دارند.'],
+['فلز مس','مس فلزی قرمز‌رنگ، رسانای خوب برق و گرماست. به همین دلیل در سیم‌های برق و ظرف‌های آشپزی به کار می‌رود.'],
+['واکنش‌پذیری فلزها','فلزها در واکنش دادن با مواد دیگر یکسان نیستند. به توانایی واکنش دادن یک ماده «واکنش‌پذیری» می‌گویند و آن را با آزمایش مقایسه می‌کنند.'],
+['آهن و مس با اکسیژن','آهن با اکسیژن هوا ترکیب می‌شود و زنگ می‌زند. مس هم به‌کندی با اکسیژن ترکیب می‌شود و به مس اکسید تبدیل می‌شود.'],
+['منیزیم و طلا','منیزیم به‌شدت و با نور درخشان با اکسیژن واکنش می‌دهد، اما طلا با اکسیژن واکنش نمی‌دهد. به همین دلیل طلا سال‌ها می‌درخشد.'],
+['ترتیب واکنش‌پذیری','از آزمایش‌ها نتیجه می‌شود که واکنش‌پذیری منیزیم از روی و واکنش‌پذیری روی از آهن بیشتر است: منیزیم > روی > آهن.'],
+['هوای پاک و ناپاک','هواکره مخلوطی از گازهاست. نیتروژن و اکسیژن بیشترین سهم را دارند و گازهای دیگر به مقدار کم در هوا وجود دارند.'],
+['اکسیژن و ازون','اکسیژن برای تنفس و سوختن لازم است. ازون هم از اکسیژن ساخته می‌شود و لایه‌ای از آن مانع رسیدن پرتوهای زیان‌آور خورشید به زمین می‌شود.'],
+['سولفوریک اسید','سولفوریک اسید با فرمول H₂SO₄ از مهم‌ترین مواد صنعتی است و در ساخت کود، باتری و مواد شوینده به کار می‌رود.'],
+['عنصر گوگرد','گوگرد نافلزی زردرنگ است. مادهٔ اولیهٔ تولید سولفوریک اسید است و در ساخت کبریت و لاستیک هم کاربرد دارد.'],
+['نیتروژن و آمونیاک','نیتروژن گازی بی‌رنگ است که بیشترین حجم هوا را دارد. از واکنش نیتروژن و هیدروژن آمونیاک ساخته می‌شود که در تولید کود شیمیایی مصرف می‌شود.'],
+['کلر و فلوئور','کلر برای ضدعفونی کردن آب آشامیدنی و استخر و فلوئور برای جلوگیری از پوسیدگی دندان به کار می‌رود.'],
+['کربن و فسفر','کربن در مغز مداد و فسفر در سر کبریت وجود دارد. هر دو نافلزند و کاربردهای فراوانی دارند.'],
+['طبقه‌بندی عنصرها','در جدول تناوبی ۱۸ ستون و ۷ ردیف وجود دارد. شمارهٔ ستون با تعداد الکترون‌های مدار آخر و شمارهٔ ردیف با تعداد مدارهای اتم ارتباط دارد.'],
+['بسپار (پلیمر)','بسپار درشت‌مولکولی است که از اتصال تعداد زیادی مولکول کوچک به یکدیگر ساخته می‌شود. نشاسته و پروتئین نمونه‌های طبیعی آن‌اند.'],
+['انواع بسپار','بسپارها طبیعی یا مصنوعی‌اند. بسپارهای مصنوعی را می‌سازند چون مواد طبیعی همیشه به اندازهٔ کافی در دسترس نیستند و برای کاربردهای مختلف می‌توان ویژگی‌شان را تنظیم کرد.'],
+['پلاستیک و محیط زیست','پلاستیک‌ها دیر تجزیه می‌شوند و محیط زیست را آلوده می‌کنند. با بازیافت و کد مخصوص پلاستیک‌ها (۱ برای PET، ۵ برای پلی‌پروپین و ۶ برای پلی‌استیرن) می‌توان آن‌ها را جدا و دوباره استفاده کرد.']
+],[
+Q('easy',8,'کدام فلز با اکسیژن هوا واکنش نمی‌دهد؟',['طلا','آهن','منیزیم','مس'],'آهن و مس به‌کندی و منیزیم به‌سرعت با اکسیژن ترکیب می‌شوند؛ اما طلا با اکسیژن واکنش نمی‌دهد.'),
+T('easy',18,'همهٔ درشت‌مولکول‌ها بسپار (پلیمر) هستند.',false,'فقط درشت‌مولکول‌هایی که از اتصال تعداد زیادی مولکول کوچک ساخته شده باشند، بسپارند.'),
+Q('easy',3,'کدام عنصر نافلز است؟',['نیتروژن','مس','آهن','منیزیم'],'نیتروژن نافلز است؛ مس و آهن و منیزیم فلزند.'),
+MATCH('هر ماده را به کاربردش وصل کن',[['ازون','جلوگیری از رسیدن پرتوهای زیان‌آور خورشید'],['آمونیاک','ساخت کود شیمیایی'],['سولفوریک اسید','ماده‌ای صنعتی برای ساخت باتری و کود'],['گوگرد','نافلز زردرنگ مادهٔ اولیهٔ سولفوریک اسید']]),
+Q('med',7,'در شرایط یکسان، ظرف مسی زودتر زنگ می‌زند یا ظرف آهنی؟',['آهنی؛ چون واکنش‌پذیری آهن با اکسیژن بیشتر از مس است','مسی؛ چون مس با اکسیژن سریع‌تر واکنش می‌دهد','هر دو یکسان؛ چون هر دو فلزند','مسی؛ چون مس رسانایی کمتری دارد'],'آهن سریع‌تر با اکسیژن ترکیب می‌شود و زنگ می‌زند؛ مس به‌کندی به مس اکسید تبدیل می‌شود.'),
+Q('med',9,'ترتیب واکنش‌پذیری سه فلز منیزیم، آهن و روی از بیشتر به کمتر کدام است؟',['منیزیم > روی > آهن','آهن > روی > منیزیم','روی > منیزیم > آهن','منیزیم > آهن > روی'],'در آزمایش‌ها منیزیم از همه واکنش‌پذیرتر و آهن از همه کم‌واکنش‌تر بود: منیزیم > روی > آهن.'),
+Q('med',19,'چرا بسپارهای مصنوعی می‌سازند؟',['مواد طبیعی همیشه کافی نیستند و ویژگی بسپار مصنوعی را می‌توان برای نیاز مورد نظر تنظیم کرد','چون بسپارهای مصنوعی هرگز آلودگی ایجاد نمی‌کنند','چون در طبیعت هیچ بسپاری وجود ندارد','چون بسپارهای مصنوعی از فلزها ساخته می‌شوند'],'بسپارهای مصنوعی را برای تأمین نیاز و با ویژگی‌های دلخواه می‌سازند، هرچند باید مراقب آلودگی‌شان بود.'),
+MEM('مفهوم‌ها و کاربردشان را به ذهن بسپار',[['کربن','مغز مداد'],['فسفر','سر کبریت'],['فلوئور','جلوگیری از پوسیدگی دندان'],['کلر','ضدعفونی کردن آب']])
+]);
+
+C(2,'رفتار اتم‌ها با یکدیگر','یون‌ها و مولکول‌ها، داد و ستد و اشتراک الکترون و نقش یون‌ها در بدن.',[
+['ذره‌های سازندهٔ مواد','مواد از ذره‌هایی مانند اتم، مولکول و یون ساخته شده‌اند. نوع ذره‌ها در ویژگی ماده اثر می‌گذارد.'],
+['ترکیب مولکولی و یونی','ترکیب‌ها دو دسته‌اند: مولکولی و یونی. در ترکیب مولکولی ذره‌های سازنده مولکول‌اند و در ترکیب یونی یون‌ها.'],
+['ویژگی و نوع ذره','ویژگی‌های یک ماده، مانند رسانایی و نقطهٔ ذوب، به نوع ذره‌های سازندهٔ آن بستگی دارد.'],
+['یون چیست؟','اتمی که الکترون از دست بدهد یا بگیرد، دیگر خنثی نیست و به ذره‌ای باردار به نام یون تبدیل می‌شود.'],
+['رسانایی محلول','محلولی که یون داشته باشد، جریان برق را عبور می‌دهد. محلول نمک خوراکی رساناست، اما محلول شکر رسانا نیست.'],
+['آب مقطر','آب مقطر یون ندارد و جریان برق را به‌خوبی عبور نمی‌دهد؛ اما با حل شدن نمک در آن، یون‌ها آزاد می‌شوند و رسانایی پدید می‌آید.'],
+['داد و ستد الکترون','اتم‌ها با گرفتن یا از دست دادن الکترون به آرایش پایدار می‌رسند. این داد و ستد بین فلز و نافلز رخ می‌دهد.'],
+['کاتیون و آنیون','اتمی که الکترون از دست می‌دهد یون مثبت (کاتیون) و اتمی که الکترون می‌گیرد یون منفی (آنیون) می‌شود. فلزها معمولاً کاتیون و نافلزها آنیون می‌سازند.'],
+['قاعدهٔ هشتایی','بیشتر اتم‌ها می‌خواهند مدار آخرشان ۸ الکترون داشته باشد تا پایدار شوند. برای رسیدن به این وضعیت الکترون می‌دهند، می‌گیرند یا به اشتراک می‌گذارند.'],
+['سدیم کلرید','اتم سدیم یک الکترون می‌دهد و Na⁺ می‌شود؛ اتم کلر آن را می‌گیرد و Cl⁻ می‌شود. این دو یون در نمک خوراکی کنار هم قرار می‌گیرند.'],
+['منیزیم اکسید و سدیم فلوئورید','منیزیم دو الکترون می‌دهد و اکسیژن آن‌ها را می‌گیرد: MgO. سدیم هم با فلوئور سدیم فلوئورید NaF می‌سازد.'],
+['پایستگی جرم','در هر واکنش شیمیایی مجموع جرم واکنش‌دهنده‌ها با مجموع جرم فراورده‌ها برابر است. مثلاً ۷٫۷ گرم سدیم و ۱۱٫۹ گرم کلر ۱۹٫۶ گرم سدیم کلرید می‌دهند.'],
+['ویژگی ترکیب‌های یونی','ترکیب‌های یونی معمولاً جامد و سخت‌اند، نقطهٔ ذوب بالایی دارند و در حالت مذاب یا محلول برق را عبور می‌دهند.'],
+['پیوند یونی','نیروی جاذبه‌ای که یون‌های مثبت و منفی را کنار هم نگه می‌دارد، پیوند یونی نام دارد.'],
+['یون سدیم در بدن','یون سدیم برای انتقال پیام‌های عصبی و تنظیم آب بدن لازم است. بدن ما بدون یون‌ها درست کار نمی‌کند.'],
+['نمک و رژیم غذایی','مصرف بیش از حد نمک زیان‌بار است. کارشناسان مصرف روزانهٔ حدود ۳٫۵ گرم نمک را توصیه می‌کنند.'],
+['آهن و هموگلوبین','یون آهن در هموگلوبین خون وجود دارد و اکسیژن را به سلول‌های بدن می‌رساند. کمبود آهن کم‌خونی ایجاد می‌کند.'],
+['پیوند اشتراکی','اتم‌های نافلز برای رسیدن به آرایش هشتایی الکترون‌هایشان را به اشتراک می‌گذارند و مولکول می‌سازند. به این پیوند، پیوند اشتراکی می‌گویند.'],
+['مولکول آب','در مولکول آب (H₂O) اتم اکسیژن با هر یک از دو اتم هیدروژن یک پیوند اشتراکی دارد؛ پس در آب دو پیوند اشتراکی وجود دارد.'],
+['اشتراک گسترده‌تر','تعداد پیوندهای اشتراکی هر اتم: هیدروژن یک، اکسیژن دو، نیتروژن سه و کربن چهار پیوند می‌سازد.']
+],[
+Q('easy',5,'کدام ماده پس از حل شدن در آب، محلولی رسانای جریان برق می‌سازد؟',['نمک خوراکی','شکر','اتانول','اتیلن‌گلیکول'],'نمک خوراکی ترکیب یونی است و یون‌هایش در محلول جریان برق را عبور می‌دهند. بقیه مولکولی‌اند.'),
+Q('easy',19,'در مولکول آب (H₂O) چند پیوند اشتراکی وجود دارد؟',['دو','یک','سه','چهار'],'اکسیژن با هر هیدروژن یک پیوند اشتراکی می‌سازد؛ در مجموع دو پیوند.'),
+Q('easy',8,'اتم فلز هنگام تشکیل ترکیب یونی معمولاً چه می‌شود؟',['الکترون از دست می‌دهد و کاتیون می‌شود','الکترون می‌گیرد و آنیون می‌شود','تغییری نمی‌کند','پروتون از دست می‌دهد'],'فلزها معمولاً الکترون از دست می‌دهند و به یون مثبت (کاتیون) تبدیل می‌شوند.'),
+MATCH('هر مفهوم را به توضیح درستش وصل کن',[['پیوند یونی','جاذبهٔ بین یون مثبت و یون منفی'],['پیوند اشتراکی','اشتراک گذاشتن الکترون'],['هموگلوبین','حاوی یون آهن و رساننده اکسیژن در خون'],['پایستگی جرم','برابری جرم واکنش‌دهنده‌ها و فراورده‌ها']]),
+Q('med',10,'اتم سدیم (با ۱۱ الکترون) هنگام تشکیل سدیم کلرید چه تغییری می‌کند؟',['یک الکترون از دست می‌دهد و Na⁺ می‌شود','یک الکترون می‌گیرد و Na⁻ می‌شود','هفت الکترون می‌گیرد','الکترونش را با کلر به اشتراک می‌گذارد'],'با از دست دادن یک الکترون، مدار آخر سدیم ۸ الکترونی می‌شود و یون Na⁺ پدید می‌آید.'),
+Q('med',12,'۷٫۷ گرم سدیم با ۱۱٫۹ گرم کلر واکنش می‌دهد. جرم سدیم کلرید چند گرم است؟',['۱۹٫۶','۴٫۲','۹٫۸','۲۳٫۸'],'طبق قانون پایستگی جرم: ۷٫۷ + ۱۱٫۹ = ۱۹٫۶ گرم.'),
+Q('med',6,'چرا آب مقطر خالص برق را خوب عبور نمی‌دهد، اما با حل شدن نمک رسانا می‌شود؟',['چون با حل شدن نمک، یون‌های آزاد در آب پدید می‌آیند','چون نمک آب را گرم می‌کند','چون نمک الکترون ندارد','چون آب مقطر یون زیادی دارد'],'رسانایی محلول به وجود یون‌های آزاد بستگی دارد. نمک با حل شدن، یون‌هایش را آزاد می‌کند.'),
+MEM('مفهوم‌ها و توضیحشان را به ذهن بسپار',[['کاتیون','یون مثبت'],['آنیون','یون منفی'],['O²⁻','یون اکسید؛ اتم اکسیژن با دو الکترون گرفته'],['Mg²⁺','یون منیزیم؛ دو الکترون از دست داده']])
+]);
+C(3,'به دنبال محیطی بهتر برای زندگی','چرخه‌های طبیعی، سوخت‌های فسیلی، نفت خام، تقطیر و بسپارش.',[
+['زمین، امانتی برای آیندگان','زمین را باید سالم به نسل‌های بعد تحویل داد. رفتار امروز ما بر آیندهٔ زندگی روی زمین اثر می‌گذارد.'],
+['چرخه چیست؟','در چرخه مواد از حالتی به حالت دیگر می‌روند و دوباره به حالت نخست برمی‌گردند، مانند چرخهٔ آب.'],
+['چرخه‌های طبیعی','طبیعت با چرخه‌هایی مانند چرخهٔ آب، کربن و نیتروژن مواد را بازیافت می‌کند و تعادل را نگه می‌دارد.'],
+['توازن در طبیعت','تا زمانی که ورودی و خروجی یک ماده در چرخه برابر باشد، تعادل برقرار است. دخالت انسان می‌تواند این تعادل را برهم بزند.'],
+['چرخهٔ کربن','کربن بین هواکره، جانداران، دریاها و زمین جابه‌جا می‌شود. گیاهان با فتوسنتز کربن دی‌اکسید هوا را می‌گیرند.'],
+['تولید و مصرف CO₂','تنفس، سوختن و فعالیت‌های انسانی CO₂ تولید می‌کنند و فتوسنتز آن را مصرف می‌کند. افزایش تولید، تعادل را برهم می‌زند.'],
+['سوخت‌های فسیلی','نفت، گاز و زغال‌سنگ از بقایای جانداران ساخته شده‌اند و میلیون‌ها سال طول می‌کشد تا پدید آیند؛ پس تجدیدناپذیرند.'],
+['پیامد سوختن','با سوختن گاز متان واکنش CH₄ + 2O₂ → 2H₂O + CO₂ رخ می‌دهد و گاز CO₂ تولید می‌شود که سبب گرم شدن زمین می‌شود.'],
+['نفت خام و زندگی','نفت خام منبع ارزشمندی است که زندگی امروز ما به آن وابسته است و برای سوخت و ساخت مواد به کار می‌رود.'],
+['کاربرد نفت خام','بیشتر نفت خام (چهار پنجم) به‌عنوان سوخت می‌سوزد و فقط یک پنجم آن برای ساخت فراورده‌هایی مانند پلاستیک و دارو به کار می‌رود.'],
+['ترکیب‌های نفت خام','نفت خام مخلوطی از صدها ترکیب است که بیشترشان هیدروکربن‌اند.'],
+['هیدروکربن و متان','هیدروکربن فقط از دو عنصر کربن و هیدروژن ساخته شده است. ساده‌ترین هیدروکربن متان (CH₄) است.'],
+['نقطهٔ جوش هیدروکربن‌ها','هرچه تعداد کربن بیشتر شود نقطهٔ جوش بیشتر می‌شود: متان ۱۶۸- ، بوتان ۰٫۵- ، اکتان ۱۲۵ و ایکوزان ۳۴۳ درجهٔ سلسیوس.'],
+['نیروی ربایش مولکولی','هرچه مولکول‌ها بزرگ‌تر باشند، نیروی ربایش بین آن‌ها بیشتر است و جدا کردنشان به گرمای بیشتری نیاز دارد.'],
+['تقطیر ساده','در تقطیر، مخلوط مایع را گرم می‌کنند تا اجزایی که نقطهٔ جوش کمتر دارند زودتر بخار شوند و جدا شوند.'],
+['برج تقطیر','نفت خام را در برج تقطیر به بخش‌های گوناگون به نام «برش نفتی» تقسیم می‌کنند. هر برش مخلوطی از هیدروکربن‌هایی با نقطهٔ جوش نزدیک است.'],
+['برش‌های نفتی','از نفت خام هشت برش جدا می‌شود. در بالای برج گازها و در پایین آن قیر و آسفالت قرار دارند. از بالا به پایین تعداد کربن و نقطهٔ جوش بیشتر می‌شود.'],
+['اتن','اتن (C₂H₄) هیدروکربنی دو کربنی است که در رسیدن میوه‌ها نقش دارد و ماده‌ای مهم برای ساخت پلاستیک است.'],
+['بسپارش و پلی‌اتن','وقتی مولکول‌های اتن به هم متصل شوند، زنجیرهٔ بلند پلی‌اتن ساخته می‌شود. به این تغییر بسپارش می‌گویند.'],
+['پلاستیک و سبک زندگی','پلاستیک‌ها زندگی را آسان کرده‌اند، اما دیر تجزیه می‌شوند. کاهش مصرف و بازیافت، سبک زندگی درست است.']
+],[
+Q('easy',8,'با سوختن سوخت‌های فسیلی چه گازی به مقدار زیاد وارد هواکره می‌شود؟',['کربن دی‌اکسید','نیتروژن','هلیم','آرگون'],'سوخت‌های فسیلی کربن دارند و با سوختن CO₂ فراوان به هوا می‌دهند.'),
+Q('easy',11,'ترکیب‌هایی که فقط از کربن و هیدروژن ساخته شده‌اند چه نام دارند؟',['هیدروکربن','آمونیاک','سولفوریک اسید','نمک خوراکی'],'هیدروکربن‌ها فقط دو عنصر کربن و هیدروژن دارند و بیشتر ترکیب‌های نفت خام از این دسته‌اند.'),
+Q('easy',12,'ساده‌ترین هیدروکربن کدام است؟',['متان','اکتان','ایکوزان','بوتان'],'متان (CH₄) با یک اتم کربن ساده‌ترین هیدروکربن است.'),
+MATCH('هر مفهوم را به توضیحش وصل کن',[['چرخه','برگشت ماده به حالت نخست پس از چند تغییر'],['سوخت فسیلی','نفت و گاز و زغال‌سنگ'],['بسپارش','اتصال مولکول‌های کوچک و ساخت زنجیرهٔ بلند'],['برج تقطیر','جداسازی نفت خام به برش‌های نفتی']]),
+Q('med',17,'در برج تقطیر نفت خام، از بالا به پایین تعداد کربن و نقطهٔ جوش برش‌ها چه می‌شود؟',['هر دو بیشتر می‌شود','هر دو کمتر می‌شود','کربن بیشتر و نقطهٔ جوش کمتر','تغییر نمی‌کند'],'از بالا به پایین تعداد کربن، نیروی ربایش و نقطهٔ جوش بیشتر می‌شود.'),
+Q('med',19,'اگر گاز اتن (C₂H₄) را در شرایط مناسب گرم کنیم چه رخ می‌دهد؟',['مولکول‌های اتن به هم می‌پیوندند و پلی‌اتن ساخته می‌شود','اتن به آمونیاک تبدیل می‌شود','فقط حالت فیزیکی آن تغییر می‌کند','اتن به نفت خام تبدیل می‌شود'],'این تغییر شیمیایی بسپارش نام دارد و زنجیرهٔ بلند پلی‌اتن را می‌سازد.'),
+Q('med',15,'در تقطیر ساده، جدا کردن اجزای مخلوط بر اساس کدام ویژگی انجام می‌شود؟',['نقطهٔ جوش','رنگ','مزه','چگالی بخار'],'در تقطیر مادهٔ با نقطهٔ جوش کمتر زودتر بخار می‌شود و جدا می‌شود.'),
+MEM('مفهوم‌ها و توضیحشان را به ذهن بسپار',[['متان','CH₄؛ ساده‌ترین هیدروکربن'],['پلی‌اتن','بسپاری که از اتن ساخته می‌شود'],['اتن','هیدروکربن دو کربنی؛ نقش در رسیدن میوه'],['قیر و آسفالت','برش پایین برج تقطیر']])
+]);
+
+C(4,'حرکت چیست؟','مسافت و جابه‌جایی، تندی، سرعت و شتاب متوسط.',[
+['حرکت در همه‌جا','همه‌چیز در جهان در حرکت است. حتی زمین با تندی حدود ۳۰ کیلومتر بر ثانیه به دور خورشید می‌چرخد.'],
+['مسافت','طول مسیری که متحرک می‌پیماید، مسافت نام دارد. مسافت همیشه مثبت است و جهت ندارد.'],
+['کمیت برداری','کمیتی که علاوه بر اندازه، جهت هم دارد کمیت برداری است و با پیکان نشان داده می‌شود.'],
+['جابه‌جایی','جابه‌جایی پاره‌خطی جهت‌دار است که مکان آغازین را به مکان پایانی وصل می‌کند. جابه‌جایی کمیتی برداری است.'],
+['مقایسهٔ مسافت و جابه‌جایی','مسافت به مسیر بستگی دارد، اما جابه‌جایی فقط به مکان آغاز و پایان بستگی دارد. اندازهٔ جابه‌جایی از مسافت بیشتر نمی‌شود.'],
+['وقتی برابرند','اگر متحرک در مسیر مستقیم و بدون برگشتن حرکت کند، اندازهٔ جابه‌جایی با مسافت برابر است.'],
+['بازگشت به مبدأ','اگر متحرک به جای شروع برگردد، جابه‌جایی‌اش صفر است، هرچند مسافت پیموده‌شده صفر نیست.'],
+['نردده‌ای و برداری','کمیت‌هایی مانند مسافت، زمان و جرم نردده‌ای‌اند و فقط اندازه دارند؛ جابه‌جایی و سرعت و شتاب برداری‌اند.'],
+['تندی متوسط','تندی متوسط مسافت پیموده‌شده در هر یکای زمان است: تندی متوسط = مسافت ÷ زمان. یکای آن m/s یا km/h است.'],
+['مفهوم تندی','تندی نشان می‌دهد متحرک در هر ثانیه چند متر می‌پیماید. مثلاً تندی ۱۰٫۴ متر بر ثانیه برای یک دونده یعنی در هر ثانیه ۱۰٫۴ متر.'],
+['تبدیل یکاها','برای تبدیل km/h به m/s عدد را بر ۳٫۶ تقسیم می‌کنیم و برای برعکس در ۳٫۶ ضرب می‌کنیم.'],
+['سرعت متوسط','سرعت متوسط جابه‌جایی در هر یکای زمان است: سرعت متوسط = جابه‌جایی ÷ زمان. سرعت کمیتی برداری است.'],
+['مثال خودرو','خودرویی در یک سفر ۴۶ کیلومتر مسافت می‌پیماید، اما جابه‌جایی‌اش ۲۴ کیلومتر است؛ پس تندی و سرعت متوسط آن متفاوت‌اند.'],
+['تندی لحظه‌ای','تندی لحظه‌ای تندی متحرک در یک لحظهٔ مشخص است که تندی‌سنج خودرو نشان می‌دهد.'],
+['حرکت یکنواخت','اگر تندی و جهت حرکت ثابت باشد، حرکت یکنواخت است و در زمان‌های برابر جابه‌جایی‌های برابر دارد.'],
+['تندی و سرعت','ممکن است تندی متحرک ثابت باشد، اما چون جهتش عوض می‌شود، سرعتش تغییر کند؛ مانند حرکت روی مسیر دایره‌ای.'],
+['شتاب متوسط','شتاب متوسط تغییر سرعت در هر یکای زمان است: شتاب = (سرعت پایانی − سرعت آغازین) ÷ زمان. یکای آن m/s² است.'],
+['مفهوم شتاب','شتاب نشان می‌دهد سرعت در هر ثانیه چقدر تغییر می‌کند. شتاب ۲ m/s² یعنی در هر ثانیه ۲ متر بر ثانیه به سرعت افزوده می‌شود.'],
+['شتاب صفر','اگر سرعت تغییر نکند، شتاب صفر است. حرکت با سرعت ثابت روی خط راست شتاب ندارد.'],
+['مراحل حل مسئله','ابتدا دانسته‌ها و خواسته را بنویس، فرمول مناسب را انتخاب کن، یکاها را هم‌خوان کن و حل کن. مثلاً ۹۰۰ متر در ۳۰ ثانیه یعنی تندی ۳۰ متر بر ثانیه.']
+],[
+Q('easy',8,'کدام کمیت برداری است؟',['جابه‌جایی','مسافت','زمان','جرم'],'جابه‌جایی علاوه بر اندازه جهت هم دارد؛ بقیه نردده‌ای‌اند.'),
+Q('easy',9,'یکای تندی در دستگاه SI کدام است؟',['متر بر ثانیه','متر بر مجذور ثانیه','کیلوگرم','نیوتن'],'تندی را با متر بر ثانیه (m/s) نشان می‌دهند؛ m/s² یکای شتاب است.'),
+Q('easy',7,'متحرکی از نقطه‌ای می‌رود و به همان نقطه برمی‌گردد. جابه‌جایی‌اش چقدر است؟',['صفر','برابر مسافت','دو برابر مسافت','نصف مسافت'],'جابه‌جایی فقط به مکان آغاز و پایان بستگی دارد و چون هر دو یکی‌اند، صفر است.'),
+MATCH('هر کمیت را به توضیحش وصل کن',[['تندی متوسط','مسافت تقسیم بر زمان'],['سرعت متوسط','جابه‌جایی تقسیم بر زمان'],['شتاب متوسط','تغییر سرعت تقسیم بر زمان'],['جابه‌جایی','پاره‌خط جهت‌دار از مبدأ تا مقصد']]),
+Q('med',9,'دوچرخه‌سواری ۱۲۰۰ متر را در ۸۰ ثانیه می‌پیماید. تندی متوسطش چند m/s است؟',['۱۵','۱۰','۹۶۰۰۰','۸٫۶'],'تندی متوسط = ۱۲۰۰ ÷ ۸۰ = ۱۵ متر بر ثانیه.'),
+Q('med',17,'موتورسواری از حال سکون پس از ۴ ثانیه به سرعت ۲۰ m/s می‌رسد. شتاب متوسط او چند m/s² است؟',['۵','۸۰','۰٫۲','۱۶'],'شتاب = (۲۰ − ۰) ÷ ۴ = ۵ متر بر مجذور ثانیه.'),
+Q('med',11,'تندی ۷۲ km/h برابر چند m/s است؟',['۲۰','۷۲۰','۲۵۹','۲۰۰'],'برای تبدیل km/h به m/s بر ۳٫۶ تقسیم می‌کنیم: ۷۲ ÷ ۳٫۶ = ۲۰.'),
+MEM('یکاها و مفاهیم را به ذهن بسپار',[['m/s','یکای تندی و سرعت'],['m/s²','یکای شتاب'],['km/h ← m/s','تقسیم بر ۳٫۶'],['کمیت برداری','کمیتی با اندازه و جهت']])
+]);
+C(5,'نیرو','نیروهای متوازن، قوانین نیوتن، وزن و اصطکاک.',[
+['نیرو و اثرهای آن','نیرو می‌تواند شکل جسم، تندی یا جهت حرکت آن را تغییر دهد یا جسم ساکن را به حرکت درآورد.'],
+['نیرو برداری است','نیرو اندازه و جهت دارد و یکای آن نیوتن (N) است. نیرو را با پیکان نشان می‌دهند.'],
+['اثر متقابل','نیرو همیشه از اثر متقابل دو جسم پدید می‌آید؛ هیچ نیرویی بدون دو جسم وجود ندارد.'],
+['نیروی تماسی و میدانی','نیروی تماسی هنگام تماس دو جسم وارد می‌شود، مانند اصطکاک. نیروی میدانی بدون تماس عمل می‌کند، مانند گرانش.'],
+['نیروهای متوازن','اگر نیروهای وارد بر جسم اثر یکدیگر را خنثی کنند، نیروها متوازن‌اند و نیروی خالص صفر است.'],
+['قانون اول نیوتن','اگر برآیند نیروهای وارد بر جسمی صفر باشد، جسم ساکن می‌ماند یا با سرعت ثابت روی خط راست حرکت می‌کند.'],
+['قایق و چترباز','قایق با تندی ثابت و چترباز در لحظه‌ای که با سرعت ثابت فرود می‌آید، نیروهای متوازن دارند.'],
+['هواپیما','هواپیما در پرواز با سرعت ثابت نیروهای متوازن دارد: نیروی پیشران با مقاومت هوا و نیروی بالابر با وزن برابر است.'],
+['برآیند نیروها','اگر دو نیروی ۱۲۰ و ۵۰ نیوتنی در خلاف جهت هم بر جسمی اثر کنند، برآیند ۷۰ نیوتن و هم‌جهت با نیروی بزرگ‌تر است.'],
+['نیروی خالص و شتاب','نیروی خالص ناصفر سرعت جسم را تغییر می‌دهد، یعنی به آن شتاب می‌دهد.'],
+['قانون دوم نیوتن','شتاب جسم با نیروی خالص رابطهٔ مستقیم و با جرم رابطهٔ عکس دارد: a = F ÷ m.'],
+['یکای نیرو و شتاب','یک نیوتن بر کیلوگرم برابر یک متر بر مجذور ثانیه است: 1 N/kg = 1 m/s².'],
+['حل مثال‌ها','نیروی ۴۰ نیوتن بر جسم ۲۰ کیلوگرمی شتاب ۲ می‌دهد. با نیروی ۶۰ نیوتن شتاب ۳ و اگر جرم ۴۰ کیلوگرم باشد شتاب ۱ می‌شود.'],
+['خودروی مسابقه','خودروی مسابقه جرم کم و نیروی پیشران زیاد دارد تا شتاب بزرگی بگیرد.'],
+['وزن','وزن نیروی گرانش زمین بر جسم است: W = m × g. وزن را با نیروسنج می‌سنجند و یکایش نیوتن است.'],
+['شتاب گرانش','g روی زمین حدود ۹٫۸ (تقریباً ۱۰)، روی ماه ۱٫۶ و روی مریخ ۳٫۷ نیوتن بر کیلوگرم است. جرم ثابت است، اما وزن تغییر می‌کند.'],
+['قانون سوم نیوتن','وقتی جسمی به جسم دیگر نیرو وارد می‌کند، جسم دوم هم نیرویی هم‌اندازه و در خلاف جهت به جسم اول وارد می‌کند.'],
+['ویژگی کنش و واکنش','نیروهای کنش و واکنش هم‌اندازه و خلاف جهت‌اند، اما چون بر دو جسم متفاوت اثر می‌کنند یکدیگر را خنثی نمی‌کنند.'],
+['نیروی عمودی سطح','نیرویی که سطح در جهت عمود بر آن به جسم وارد می‌کند، نیروی عمودی سطح نام دارد.'],
+['اصطکاک','نیروی اصطکاک ایستایی از شروع حرکت جلوگیری می‌کند و نیروی اصطکاک جنبشی هنگام حرکت جسم روی سطح وارد می‌شود.']
+],[
+Q('easy',15,'وزن جسم را با چه وسیله‌ای اندازه می‌گیرند و یکای آن چیست؟',['نیروسنج و نیوتن','ترازو و کیلوگرم','زمان‌سنج و ثانیه','خط‌کش و متر'],'وزن نیروی گرانشی است و با نیروسنج بر حسب نیوتن اندازه گرفته می‌شود.'),
+Q('easy',19,'نیرویی که سطح در جهت عمود بر آن به جسم وارد می‌کند چه نام دارد؟',['نیروی عمودی سطح','نیروی اصطکاک','نیروی پیشران','نیروی مغناطیسی'],'این نیرو نیروی عمودی سطح نامیده می‌شود.'),
+T('easy',6,'اگر نیروی خالص وارد بر جسمی ساکن صفر باشد، جسم ساکن می‌ماند.',true,'طبق قانون اول نیوتن، با نیروی خالص صفر جسم ساکن، ساکن می‌ماند.'),
+MATCH('هر قانون یا مفهوم را به توضیحش وصل کن',[['قانون اول','نیروی خالص صفر؛ حالت حرکت تغییر نمی‌کند'],['قانون دوم','شتاب برابر نیرو تقسیم بر جرم'],['قانون سوم','کنش و واکنش هم‌اندازه و خلاف جهت'],['نیوتن','یکای نیرو']]),
+Q('med',11,'بر جسمی ۵ کیلوگرمی نیروی خالص ۲۰ نیوتن وارد می‌شود. شتاب جسم چند m/s² است؟',['۴','۱۰۰','۰٫۲۵','۲۵'],'a = F ÷ m = ۲۰ ÷ ۵ = ۴ متر بر مجذور ثانیه.'),
+Q('med',15,'وزن جسمی ۵۰ کیلوگرمی روی زمین با g = ۱۰ چند نیوتن است؟',['۵۰۰','۵','۶۰','۵۰'],'W = m × g = ۵۰ × ۱۰ = ۵۰۰ نیوتن.'),
+Q('med',9,'دو نیروی ۱۲۰ N و ۵۰ N در خلاف جهت هم بر جسمی وارد می‌شوند. برآیند آن‌ها چقدر است؟',['۷۰ N در جهت نیروی بزرگ‌تر','۱۷۰ N','۷۰ N در جهت نیروی کوچک‌تر','صفر'],'برای نیروهای خلاف جهت اندازه‌ها از هم کم می‌شوند: ۱۲۰ − ۵۰ = ۷۰ نیوتن.'),
+MEM('نیروها را به ذهن بسپار',[['اصطکاک ایستایی','مانع شروع حرکت'],['اصطکاک جنبشی','هنگام لغزیدن جسم روی سطح'],['نیروی عمودی سطح','عمود بر سطح تماس'],['نیروسنج','وسیلهٔ اندازه‌گیری نیرو و وزن']])
+]);
+
+C(6,'زمین‌ساخت ورقه‌ای','قاره‌های متحرک، ورقه‌های سنگ‌کره، همرفت و گسترش بستر اقیانوس‌ها.',[
+['چین‌خوردگی و شکستگی','نیروهای زمین سنگ‌ها را خم می‌کنند (چین‌خوردگی) یا می‌شکنند (شکستگی). این‌ها نشانهٔ حرکت‌های زمین‌اند.'],
+['پانگه‌آ و پانتالاسا','حدود ۲۰۰ میلیون سال پیش همهٔ خشکی‌ها یک ابرقاره به نام پانگه‌آ بودند که یک اقیانوس بزرگ به نام پانتالاسا آن را احاطه می‌کرد.'],
+['لورازیا، گندوانا و تتیس','پانگه‌آ به دو بخش لورازیا در شمال و گندوانا در جنوب تقسیم شد و دریای تتیس بین آن‌ها بود. دریای خزر بازماندهٔ تتیس است.'],
+['قاره‌های امروزی','لورازیا و گندوانا هم به تدریج قطعه‌قطعه شدند و قاره‌های امروزی شکل گرفتند.'],
+['آلفرد وگنر','وگنر دانشمند آلمانی نخستین‌بار نظریهٔ رانش قاره‌ها را مطرح کرد. او در سال ۱۹۳۰ درگذشت و درستی نظریه‌اش در سال ۱۹۶۸ ثابت شد.'],
+['شواهد وگنر','وگنر از شواهدی مانند جور بودن مرز قاره‌ها، فسیل‌های یکسان، رشته‌کوه‌های ادامه‌دار و آثار یخچال‌ها استفاده کرد (چهار شاهد).'],
+['سنگ‌کره','سنگ‌کره پوستهٔ سخت زمین به ضخامت حدود ۱۰۰ کیلومتر است و شامل پوسته و بخش بالایی گوشته می‌شود.'],
+['سست‌کره (خمیرکره)','زیر سنگ‌کره بخش خمیری و نیمه‌مذاب به ضخامت حدود ۳۵۰ کیلومتر قرار دارد که ورقه‌ها روی آن حرکت می‌کنند.'],
+['نظریهٔ زمین‌ساخت ورقه‌ای','سنگ‌کره از ورقه‌های بزرگ و کوچک تشکیل شده که روی سست‌کره آرام حرکت می‌کنند. بیشتر زمین‌لرزه‌ها و آتشفشان‌ها در مرز ورقه‌ها رخ می‌دهند.'],
+['ورقه‌ها','ورقهٔ اقیانوس آرام بزرگ‌ترین ورقهٔ سنگ‌کره است. ورقه‌های دیگر شامل عربستان، آفریقا، اوراسیا و… اند.'],
+['سه نوع حرکت','ورقه‌ها نسبت به هم سه نوع حرکت دارند: دورشونده، نزدیک‌شونده و امتداد لغز (کنار هم می‌لغزند).'],
+['علت حرکت ورقه‌ها','جریان‌های همرفتی در سست‌کره ورقه‌ها را جابه‌جا می‌کنند.'],
+['جریان همرفتی','مادهٔ گرم سبک‌تر بالا می‌رود، سرد و سنگین پایین می‌آید و چرخه‌ای پدید می‌آید که ورقه‌ها را حرکت می‌دهد.'],
+['ورقهٔ اقیانوسی و قاره‌ای','ورقهٔ اقیانوسی چگال‌تر از ورقهٔ قاره‌ای است؛ پس در برخورد، ورقهٔ اقیانوسی به زیر ورقهٔ قاره‌ای فرو می‌رود.'],
+['گسترش بستر اقیانوس','هری هس در سال ۱۹۶۲ گسترش بستر اقیانوس‌ها را شرح داد. در پشته‌های میان‌اقیانوسی مواد مذاب بالا می‌آیند و بستر با سرعت حدود ۵ سانتی‌متر در سال گسترش می‌یابد.'],
+['دور و نزدیک شدن ورقه‌ها','وقتی دو ورقه از هم دور شوند، شکاف پدید می‌آید و مواد مذاب بالا می‌آید. وقتی نزدیک شوند، یکی فرو می‌رود یا کوه‌ها شکل می‌گیرند.'],
+['رشته‌کوه‌ها','برخورد دو ورقهٔ قاره‌ای سنگ‌ها را چین می‌دهد و رشته‌کوه‌هایی مانند هیمالیا را می‌سازد.'],
+['ایران و ورقهٔ عربستان','حرکت ورقهٔ عربستان به سمت ایران سبب پیدایش زاگرس شده و دریای سرخ به دلیل دور شدن ورقه‌ها در حال گسترش است.'],
+['سونامی','زمین‌لرزهٔ شدید در بستر اقیانوس می‌تواند موج‌های بزرگ دریایی به نام سونامی پدید آورد.'],
+['گسل و درزه','شکستگی‌هایی که در آن‌ها سنگ‌ها نسبت به هم جابه‌جا شوند، گسل نام دارند. اگر جابه‌جایی نباشد، درزه است.']
+],[
+Q('easy',10,'بزرگ‌ترین ورقهٔ سنگ‌کره کدام است؟',['ورقهٔ اقیانوس آرام','ورقهٔ عربستان','ورقهٔ نازکا','ورقهٔ هند'],'در نقشهٔ ورقه‌ها، ورقهٔ اقیانوس آرام بزرگ‌ترین است.'),
+Q('easy',2,'حدود ۲۰۰ میلیون سال پیش همهٔ خشکی‌ها یک ابرقاره به چه نامی بودند؟',['پانگه‌آ','پانتالاسا','گندوانا','لورازیا'],'ابرقاره را پانگه‌آ می‌نامند؛ اقیانوس اطراف آن پانتالاسا بود.'),
+Q('easy',5,'نخستین‌بار چه کسی نظریهٔ رانش قاره‌ها را مطرح کرد؟',['آلفرد وگنر','هری هس','نیوتن','گالیله'],'آلفرد وگنر این نظریه را مطرح کرد. هری هس گسترش بستر اقیانوس را توضیح داد.'),
+MATCH('هر نام را به توضیحش وصل کن',[['پانتالاسا','اقیانوس بزرگ دور پانگه‌آ'],['دریای تتیس','دریایی میان لورازیا و گندوانا'],['گسل','شکستگی همراه با جابه‌جایی سنگ‌ها'],['درزه','شکستگی بدون جابه‌جایی سنگ‌ها']]),
+Q('med',12,'علت اصلی حرکت ورقه‌های سنگ‌کره چیست؟',['جریان‌های همرفتی در سست‌کره','وزش بادها','جزر و مد دریاها','چرخش ماه'],'در سست‌کره جریان همرفتی پدید می‌آید که ورقه‌ها را جابه‌جا می‌کند.'),
+Q('med',16,'وقتی دو ورقهٔ سنگ‌کره از هم دور می‌شوند چه رخ می‌دهد؟',['شکاف پدید می‌آید و مواد مذاب بالا می‌آید','رشته‌کوه ساخته می‌شود','دو ورقه یکدیگر را خنثی می‌کنند','ورقه‌ها ناپدید می‌شوند'],'در مرز دورشونده مواد مذاب بالا می‌آید و بستر جدید می‌سازد.'),
+Q('med',14,'در برخورد ورقهٔ اقیانوسی و قاره‌ای، ورقهٔ اقیانوسی چرا فرو می‌رود؟',['چون چگال‌تر است','چون سبک‌تر است','چون کوچک‌تر است','چون گرم‌تر است'],'ورقهٔ اقیانوسی چگال‌تر است و زیر ورقهٔ قاره‌ای فرو می‌رود.'),
+MEM('نام‌ها و توضیحشان را به ذهن بسپار',[['لورازیا','بخش شمالی پانگه‌آ'],['گندوانا','بخش جنوبی پانگه‌آ'],['سونامی','موج بزرگ دریایی ناشی از زمین‌لرزه'],['سست‌کره','بخش خمیری زیر سنگ‌کره']])
+]);
+C(7,'آثاری از گذشتهٔ زمین','فسیل‌ها، چگونگی شکل‌گیری و کاربردشان در شناخت تاریخ زمین.',[
+['رسوبات','ذره‌های سنگ، خاک و بقایای جانداران که ته آب‌ها و روی زمین ته‌نشین می‌شوند، رسوب نام دارند.'],
+['سنگ‌های رسوبی','رسوبات پس از فشرده شدن و به هم چسبیدن به سنگ‌های رسوبی تبدیل می‌شوند و بیشتر فسیل‌ها در این سنگ‌ها یافت می‌شوند.'],
+['فسیل چیست؟','فسیل بقایا یا آثار جانداران قدیمی است که در رسوبات و سنگ‌های رسوبی باقی مانده است.'],
+['فسیل‌دار شدن','جاندار پس از مرگ در رسوب دفن می‌شود و به تدریج بخش‌های بدنش یا اثر آن در سنگ حفظ می‌شود.'],
+['اهمیت فسیل‌ها','فسیل‌ها به ما درباره جانداران قدیمی، آب‌وهوای گذشته و تغییرات زمین اطلاعات می‌دهند.'],
+['شرایط تشکیل','برای فسیل شدن بهتر است جاندار قسمت‌های سخت داشته باشد و به‌سرعت دور از عوامل فساد، مانند اکسیژن و باکتری، دفن شود.'],
+['چرا فسیل‌ها کم‌اند؟','بیشتر جانداران پس از مرگ می‌پوسند یا خورده می‌شوند و شرایط فسیل‌شدن همیشه فراهم نیست؛ پس فسیل‌ها نسبتاً کم‌اند.'],
+['محیط دریایی و غیردریایی','فسیل‌ها بیشتر در محیط دریایی پیدا می‌شوند، چون رسوب‌گذاری و دفن سریع‌تر انجام می‌شود تا در محیط‌هایی مانند بیابان.'],
+['فسیل‌شدن کامل','گاهی کل جاندار حفظ می‌شود؛ مانند حشره در صمغ گیاهان یا ماموت در یخچال طبیعی.'],
+['جانشینی مواد معدنی','در این روش، مواد معدنی مانند سیلیس یا آهک جای بخش‌های اصلی جاندار را می‌گیرند و شکل آن حفظ می‌شود.'],
+['آثار فعالیت زیستی','ردپا، لانه و سوراخ‌هایی که جانداران از خود به جا می‌گذارند هم نوعی فسیل‌اند.'],
+['قالب خارجی و داخلی','قالب خارجی اثر سطح بیرونی جاندار و قالب داخلی اثر سطح درونی آن است که در سنگ مانده است.'],
+['فسیل راهنما','فسیل جانداری که در دورهٔ کوتاه و گسترهٔ وسیع می‌زیسته، فسیل راهنما نام دارد و برای تعیین سن لایه‌ها به کار می‌رود.'],
+['سوخت‌های فسیلی','نفت، گاز و زغال‌سنگ از بقایای جانداران قدیمی پدید آمده‌اند و به همین دلیل سوخت فسیلی نام گرفته‌اند.'],
+['اکتشاف نفت و گاز','ابتدا با ماهواره و عکس هوایی، سپس با امواج لرزه‌ای و بعد با حفر چاه اکتشافی کاوش می‌کنند. فسیل‌های ذره‌بینی در شناخت لایه‌ها کمک می‌کنند.'],
+['اثبات جابه‌جایی قاره‌ها','فسیل‌های یکسان در قاره‌های جدا از هم از شواهد مهم جابه‌جایی قاره‌ها هستند.'],
+['تعیین سن لایه‌ها','با بررسی فسیل‌ها و ترتیب لایه‌ها می‌توان سن نسبی لایه‌های رسوبی را مشخص کرد.'],
+['ترتیب لایه‌ها','در لایه‌های رسوبی دست‌نخورده، پایین‌ترین لایه قدیمی‌ترین و بالاترین لایه جوان‌ترین است.'],
+['رگهٔ آذرین','رگهٔ آذرینی که لایه‌های رسوبی را قطع کرده، از همهٔ آن‌ها جوان‌تر است.'],
+['حال کلید گذشته است','فسیل‌ها نشان می‌دهند محیط گذشته چگونه بوده: زغال‌سنگ یعنی آب‌وهوای گرم و مرطوب، سنگ نمک و گچ یعنی گرم و خشک، مرجان یعنی دریای گرم و کم‌عمق.']
+],[
+Q('easy',3,'فسیل چیست؟',['بقایا یا آثار جانداران قدیمی در رسوبات و سنگ‌های رسوبی','سنگی که از سرد شدن مواد مذاب پدید می‌آید','مادهٔ حاصل از سوختن نفت','قطعه‌ای از ورقه‌های سنگ‌کره'],'فسیل‌ها آثار و بقایای جانداران قدیمی‌اند که در رسوبات و سنگ‌های رسوبی مانده‌اند.'),
+Q('easy',6,'برای فسیل شدن، جاندار بهتر است چه ویژگی‌ای داشته باشد؟',['قسمت‌های سخت داشته باشد','فقط بدن نرم داشته باشد','بسیار کوچک و بی‌شکل باشد','در هوا رها شود'],'قسمت‌های سخت مانند صدف و استخوان آسان‌تر حفظ می‌شوند.'),
+T('easy',2,'فسیل‌ها بیشتر در سنگ‌های رسوبی یافت می‌شوند.',true,'بیشتر فسیل‌ها در رسوبات و سنگ‌های رسوبی‌اند.'),
+MATCH('هر مفهوم را به توضیحش وصل کن',[['قالب خارجی','اثر سطح بیرونی جاندار'],['قالب داخلی','اثر سطح درونی جاندار'],['فسیل راهنما','تعیین سن لایه‌ها'],['جانشینی مواد معدنی','مواد معدنی جای بخش‌های جاندار را می‌گیرند']]),
+Q('med',8,'چرا فسیل در محیط دریایی بیشتر از بیابان یافت می‌شود؟',['چون دفن سریع جاندار در رسوبات دریایی بیشتر انجام می‌شود','چون در بیابان هیچ جانداری نیست','چون دریا فسیل می‌سازد','چون سنگ در بیابان وجود ندارد'],'در محیط دریایی رسوب‌گذاری و دفن سریع‌تر است و فسیل‌ها بهتر حفظ می‌شوند.'),
+Q('med',20,'وجود زغال‌سنگ در یک منطقه نشان می‌دهد آب‌وهوای گذشتهٔ آن چگونه بوده است؟',['گرم و مرطوب','گرم و خشک','سرد و خشک','بیابانی'],'زغال‌سنگ از گیاهان انبوه پدید می‌آید که در آب‌وهوای گرم و مرطوب رشد می‌کنند.'),
+Q('med',18,'در لایه‌های رسوبی دست‌نخورده، قدیمی‌ترین لایه کدام است؟',['پایین‌ترین لایه','بالاترین لایه','لایهٔ وسط','همه هم‌سن‌اند'],'لایه‌ها به‌تدریج روی هم ته‌نشین می‌شوند؛ پایین‌ترین لایه قدیمی‌ترین است.'),
+MEM('مفهوم‌ها و توضیحشان را به ذهن بسپار',[['صمغ گیاهان','نگهدارندهٔ حشره‌ها به‌صورت فسیل کامل'],['یخچال طبیعی','نگهدارندهٔ ماموت'],['زغال‌سنگ','نشانهٔ آب‌وهوای گرم و مرطوب'],['سنگ نمک و گچ','نشانهٔ آب‌وهوای گرم و خشک']])
+]);
+
+
+/* ------------------------------------------------------------------ utils */
+var DIG = '۰۱۲۳۴۵۶۷۸۹';
+function fa(n, d){
+  var s = (typeof n === 'number') ? (Number.isInteger(n) ? String(n) : n.toFixed(d==null?2:d).replace(/0+$/,'').replace(/\.$/,'')) : String(n);
+  return s.replace(/\d/g, function(x){ return DIG[+x]; }).replace('.', '٫');
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function shuffle(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function $(id){ return document.getElementById(id); }
+
+/* ------------------------------------------------------------------ applause engine */
+function makeNoise(ctx){
+  var len = ctx.sampleRate * 2, b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
+  for(var i=0;i<len;i++) d[i] = Math.random()*2-1;
+  return b;
+}
+function makeIR(ctx){
+  var len = Math.floor(ctx.sampleRate * 1.3), b = ctx.createBuffer(2, len, ctx.sampleRate);
+  for(var c=0;c<2;c++){ var d = b.getChannelData(c); for(var i=0;i<len;i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/len, 2.6); }
+  return b;
+}
+function makeBus(ctx, dest){
+  var comp = ctx.createDynamicsCompressor();
+  comp.threshold.value = -16; comp.knee.value = 16; comp.ratio.value = 4; comp.attack.value = 0.004; comp.release.value = 0.25;
+  var out = ctx.createGain(); out.gain.value = 1.9; out.connect(comp); comp.connect(dest);
+  var dry = ctx.createGain(); dry.gain.value = 0.85; dry.connect(out);
+  var conv = ctx.createConvolver(); conv.buffer = makeIR(ctx);
+  var wet = ctx.createGain(); wet.gain.value = 0.4; conv.connect(wet); wet.connect(out);
+  var send = ctx.createGain(); send.gain.value = 1; send.connect(conv);
+  return { noise: makeNoise(ctx), feed: function(node){ node.connect(dry); node.connect(send); }, out: out };
+}
+function burst(ctx, bus, t, vel){
+  var dec = 0.035 + Math.random()*0.06;
+  var pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+  if(pan) pan.pan.value = Math.random()*1.7 - 0.85;
+  function layer(freq, q, gainMul, decMul){
+    var src = ctx.createBufferSource(); src.buffer = bus.noise;
+    var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = freq; bp.Q.value = q;
+    var g = ctx.createGain(), d = dec*decMul;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vel*gainMul, t + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.0005, t + d);
+    src.connect(bp); bp.connect(g);
+    if(pan){ g.connect(pan); } else { bus.feed(g); }
+    src.start(t, Math.random()*1.6, d + 0.05);
+  }
+  layer(1100 + Math.random()*2600, 0.8 + Math.random()*1.4, 1, 1);
+  layer(420 + Math.random()*500, 0.9, 0.55, 1.2);
+  if(Math.random() < 0.45){ /* a small double-clap "flam" */
+    var t2 = t + 0.007 + Math.random()*0.01;
+    var s2 = ctx.createBufferSource(); s2.buffer = bus.noise;
+    var b2 = ctx.createBiquadFilter(); b2.type='bandpass'; b2.frequency.value = 1800 + Math.random()*1800; b2.Q.value = 1.2;
+    var g2 = ctx.createGain(); g2.gain.setValueAtTime(0.0001, t2); g2.gain.linearRampToValueAtTime(vel*0.5, t2+0.002); g2.gain.exponentialRampToValueAtTime(0.0005, t2+0.03);
+    s2.connect(b2); b2.connect(g2); if(pan){ g2.connect(pan); } else { bus.feed(g2); }
+    s2.start(t2, Math.random()*1.6, 0.08);
+  }
+  if(pan) bus.feed(pan);
+}
+var KINDS = {
+  mini:  {dur:0.95, n:15,  peak:0.9, bed:0},
+  light: {dur:2.1,  n:52,  peak:1.0, bed:0.25},
+  mid:   {dur:3.2,  n:110, peak:1.0, bed:0.4},
+  big:   {dur:5.2,  n:240, peak:1.1, bed:0.5}
+};
+function density(t, dur){
+  var up = Math.min(1, t/(0.16*dur)), tail = t > 0.55*dur ? Math.max(0, 1 - (t - 0.55*dur)/(0.45*dur)) : 1;
+  return up*tail;
+}
+function applause(ctx, bus, t0, kind){
+  var P = KINDS[kind] || KINDS.light, made = 0, guard = 0;
+  while(made < P.n && guard++ < P.n*40){
+    var t = Math.random()*P.dur, d = density(t, P.dur);
+    if(Math.random() > 0.1 + 0.9*d) continue;
+    var vel = P.peak * (0.22 + 0.78*Math.pow(Math.random(), 1.6)) * (0.45 + 0.55*d);
+    burst(ctx, bus, t0 + t, vel);
+    made++;
+  }
+  if(P.bed){ /* soft crowd roar under the claps */
+    var src = ctx.createBufferSource(); src.buffer = bus.noise; src.loop = true;
+    var bp = ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value = 1500; bp.Q.value = 0.45;
+    var g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.09*P.bed, t0 + 0.2*P.dur);
+    g.gain.setValueAtTime(0.09*P.bed, t0 + 0.55*P.dur);
+    g.gain.exponentialRampToValueAtTime(0.0005, t0 + P.dur + 0.4);
+    src.connect(bp); bp.connect(g); bus.feed(g);
+    src.start(t0, 0, P.dur + 0.5);
+  }
+}
+var Snd = {
+  ctx:null, bus:null, on:true,
+  ensure: function(){
+    if(!this.on) return false;
+    try{
+      if(!this.ctx){
+        var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return false;
+        this.ctx = new AC(); this.bus = makeBus(this.ctx, this.ctx.destination);
+      }
+      if(this.ctx.state === 'suspended') this.ctx.resume();
+      return true;
+    }catch(e){ return false; }
+  },
+  clap: function(kind){ if(!this.ensure()) return; try{ applause(this.ctx, this.bus, this.ctx.currentTime + 0.03, kind); }catch(e){} },
+  wrong: function(){
+    if(!this.ensure()) return;
+    try{
+      var c = this.ctx, t = c.currentTime + 0.02;
+      [[330,0],[247,0.16]].forEach(function(n){
+        var o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine'; o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, t+n[1]); g.gain.linearRampToValueAtTime(0.16, t+n[1]+0.02); g.gain.exponentialRampToValueAtTime(0.0005, t+n[1]+0.28);
+        o.connect(g); g.connect(c.destination); o.start(t+n[1]); o.stop(t+n[1]+0.32);
+      });
+    }catch(e){}
+  }
+};
+window.QuizAudio = { makeBus:makeBus, applause:applause, KINDS:KINDS };
+
+/* ------------------------------------------------------------------ state */
+var S = { name:'', cur:0, steps:[], idx:0, res:{}, run:null, timer:null, onKey:null, seen:{} };
+window.__Q = S;
+var stage = $('stage'), hud = $('hud');
+document.addEventListener('keydown', function(e){ if(S.onKey) S.onKey(e); });
+function award(level, ch, earned, max, kind){ S.run.log.push({level:level, ch:ch, earned:earned, max:max, kind:kind}); S.run.earned += earned; }
+function clearTimer(){ if(S.timer){ clearInterval(S.timer); S.timer = null; } }
+function card(html){
+  var c = document.createElement('section');
+  c.className = 'card enter';
+  var corner = '<svg class="corner %" viewBox="0 0 22 22" aria-hidden="true"><path d="M1 1H13M1 1V13M5 5H11M5 5V11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  c.innerHTML = ['tr','tl','br','bl'].map(function(p){ return corner.replace('%',p); }).join('') + html;
+  return c;
+}
+function show(c){
+  S.onKey = null; clearTimer();
+  stage.innerHTML = '';
+  stage.appendChild(c);
+  window.scrollTo({top:0, behavior:'auto'});
+}
+function toast(msg){
+  var t = document.createElement('div'); t.className='toast'; t.textContent = msg; t.setAttribute('role','status');
+  document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2200);
+}
+function spark(host){
+  var w = document.createElement('div'); w.className = 'spark';
+  for(var i=0;i<16;i++){
+    var b = document.createElement('b'), a = Math.random()*Math.PI*2, r = 60 + Math.random()*120;
+    b.style.left = (20 + Math.random()*60) + '%'; b.style.top = '40%';
+    b.style.setProperty('--dx', Math.cos(a)*r + 'px'); b.style.setProperty('--dy', (Math.sin(a)*r - 30) + 'px');
+    b.style.background = pick(['#d8a93b','#19b3a3','#f3dc91','#2a55b8']);
+    b.style.animationDelay = (Math.random()*0.15) + 's';
+    w.appendChild(b);
+  }
+  host.appendChild(w); setTimeout(function(){ w.remove(); }, 1400);
+}
+var SPEAKER_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+var SPEAKER_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
+
+function renderHud(st){
+  if(!st){ hud.hidden = true; return; }
+  hud.hidden = false; hud.className = 'hud';
+  hud.innerHTML =
+    '<div class="meta"><span class="pill score">فصل ' + fa(S.cur) + '</span><span class="pill ' + st.level + '">سطح ' + LV[st.level] + '</span>' +
+    '<span>پرسش ' + fa(st.no) + ' از ' + fa(QN) + '</span>' +
+    '<span class="pill score">امتیاز: ' + fa(Math.round(S.run.earned*4)/4) + '</span></div>' +
+    '<button class="iconbtn" id="snd" type="button" aria-label="صدای تشویق" aria-pressed="' + Snd.on + '">' + (Snd.on ? SPEAKER_ON : SPEAKER_OFF) + '</button>' +
+    '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + QN + '" aria-valuenow="' + (st.no-1) + '"><i style="width:' + ((st.no-1)/QN*100) + '%"></i></div>';
+  $('snd').onclick = function(){
+    Snd.on = !Snd.on; this.setAttribute('aria-pressed', String(Snd.on)); this.innerHTML = Snd.on ? SPEAKER_ON : SPEAKER_OFF;
+    if(Snd.on) Snd.clap('mini');
+  };
+}
+function doneCount(){ return Object.keys(S.res).length; }
+function colorFor(p){ return p >= 75 ? '#17895a' : (p >= 60 ? '#2a55b8' : '#b83a35'); }
+function tagFor(p){ return p >= 75 ? '<span class="tag s">قوت</span>' : (p >= 60 ? '<span class="tag n">در مسیر</span>' : '<span class="tag w">ضعف</span>'); }
+function row(label, p, tag){ return '<div class="row"><div class="lbl">' + label + (tag||'') + '</div><div class="track"><i data-w="' + Math.round(p) + '" style="background:' + colorFor(p) + '"></i></div><div class="pc">' + fa(Math.round(p)) + '٪</div></div>'; }
+function animateBars(c){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ Array.prototype.forEach.call(c.querySelectorAll('.track i'), function(i){ i.style.width = i.getAttribute('data-w') + '%'; }); }); }); }
+function r4(x){ return Math.round(x*4)/4; }
+
+/* ------------------------------------------------------------------ home */
+function renderHome(){
+  S.run = S.run || {log:[], earned:0};
+  renderHud(null);
+  var tiles = [1,2,3,4,5,6,7].map(function(c){
+    var r = S.res[c], st = r ? 'نمره: ' + fa(r.g) + ' از ۲۰' : 'هنوز شروع نشده';
+    return '<li><button class="tile' + (r ? ' done' : '') + '" type="button" data-c="' + c + '"><span class="tno">' + fa(c) + '</span>' +
+      '<span class="tt"><b>' + CH[c] + '</b><small>' + st + '</small></span></button></li>';
+  }).join('');
+  var c = card(
+    '<div class="hero">' +
+    '<div><h2 class="nast">به آزمون علوم نهم خوش آمدی</h2>' +
+    '<p class="lead">هر فصل دو بخش دارد: اول ۲۰ نکتهٔ آموزشی از جزوه را می‌خوانی، بعد آزمون همان فصل را می‌دهی. فصل‌ها جدا از هم‌اند و هر فصل کارنامهٔ خودش را دارد.</p></div>' +
+    '<div class="field"><label for="name">نام و نام خانوادگی</label><input id="name" type="text" autocomplete="name" maxlength="40" placeholder="مثلاً: زهرا محمدی" value="' + esc(S.name) + '"></div>' +
+    '<div><h3 class="nast">فصل مورد نظرت را انتخاب کن</h3><ul class="tiles">' + tiles + '</ul></div>' +
+    '<div class="actions"><button class="btn" id="rep" type="button"' + (doneCount() ? '' : ' disabled') + '>کارنامهٔ کل (' + fa(doneCount()) + ' فصل)</button>' +
+    '<button class="btn alt" id="test" type="button">صدای تشویق را امتحان کن</button></div>' +
+    '</div>');
+  show(c);
+  $('test').onclick = function(){ Snd.on = true; Snd.clap('mid'); };
+  $('rep').onclick = renderOverall;
+  Array.prototype.forEach.call(c.querySelectorAll('.tile'), function(b){
+    b.onclick = function(){ S.name = ($('name').value || '').trim() || S.name; Snd.ensure(); renderChIntro(+b.getAttribute('data-c')); };
+  });
+}
+
+function renderChIntro(ch){
+  S.cur = ch; var d = CHAPTERS[ch];
+  var c = card(
+    '<div class="hero"><div class="chips"><span class="chip">فصل ' + fa(ch) + '</span></div>' +
+    '<h2 class="nast">' + d.name + '</h2><p class="lead">' + d.blurb + '</p>' +
+    '<ul class="rules"><li><b>۲۰ نکتهٔ آموزشی</b>نکته‌ها را یکی‌یکی بخوان و با دکمه‌ها جلو برو.</li>' +
+    '<li><b>آزمون ۸ مرحله‌ای</b>سه پرسش آسان، یک جور کردنی، سه پرسش متوسط و یک بازی حافظه.</li></ul>' +
+    '<div class="actions"><button class="btn" id="n" type="button">شروع نکته‌ها</button>' +
+    '<button class="btn alt" id="q" type="button">رفتن مستقیم به آزمون</button>' +
+    '<button class="btn alt" id="m" type="button">فهرست فصل‌ها</button></div></div>');
+  show(c);
+  $('n').onclick = function(){ renderNotes(ch, 0, false); };
+  $('q').onclick = function(){ startQuiz(ch); };
+  $('m').onclick = renderHome;
+}
+
+function renderNotes(ch, i, review){
+  S.cur = ch; var d = CHAPTERS[ch], n = d.notes.length, nt = d.notes[i];
+  S.seen[ch] = S.seen[ch] || {}; S.seen[ch][i] = true;
+  var dots = review ? '' : '<div class="dots" role="group" aria-label="فهرست نکته‌ها">' + d.notes.map(function(_, k){
+    return '<button type="button" class="' + (k === i ? 'on' : (S.seen[ch][k] ? 'seen' : '')) + '" data-k="' + k + '" aria-label="نکتهٔ ' + fa(k+1) + '"' + (k === i ? ' aria-current="true"' : '') + '>' + fa(k+1) + '</button>'; }).join('') + '</div>';
+  var nav = review
+    ? '<div class="actions"><button class="btn" id="back" type="button">بازگشت به کارنامه</button></div>'
+    : '<div class="actions nav"><button class="btn alt" id="pv" type="button"' + (i === 0 ? ' disabled' : '') + '>نکتهٔ قبلی</button>' +
+      '<button class="btn" id="nx" type="button">' + (i === n-1 ? 'شروع آزمون فصل ' + fa(ch) : 'نکتهٔ بعدی') + '</button>' +
+      '<button class="btn alt sm" id="sk" type="button">رفتن به آزمون</button></div>';
+  var c = card(
+    '<div class="chips"><span class="chip">فصل ' + fa(ch) + ' · ' + d.name + '</span><span class="chip">' + (review ? 'مرور نکته' : 'نکتهٔ آموزشی') + '</span></div>' +
+    (review ? '' : '<div class="bar light" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + (i+1) + '"><i style="width:' + ((i+1)/n*100) + '%"></i></div>' +
+      '<p class="tally"><span>نکتهٔ ' + fa(i+1) + ' از ' + fa(n) + '</span></p>') +
+    '<article class="note"><span class="nbadge" aria-hidden="true">' + fa(i+1) + '</span><h2 class="nast">' + nt[0] + '</h2><p class="ntext">' + nt[1] + '</p></article>' +
+    dots + nav);
+  show(c);
+  if(review){ $('back').onclick = function(){ showChReport(ch); }; return; }
+  function go(k){ if(k < 0) return; if(k >= n) return startQuiz(ch); renderNotes(ch, k, false); }
+  $('pv').onclick = function(){ go(i-1); };
+  $('nx').onclick = function(){ go(i+1); };
+  $('sk').onclick = function(){ startQuiz(ch); };
+  Array.prototype.forEach.call(c.querySelectorAll('.dots button'), function(b){ b.onclick = function(){ go(+b.getAttribute('data-k')); }; });
+  S.onKey = function(e){ if(e.key === 'ArrowLeft') go(i+1); else if(e.key === 'ArrowRight') go(i-1); };
+}
+
+function startQuiz(ch){
+  S.cur = ch; S.idx = 0;
+  S.steps = CHAPTERS[ch].quiz.map(function(s, k){ var o = {}; for(var p in s) o[p] = s[p]; o.no = k+1; return o; });
+  S.run = {c:ch, log:[], earned:0, mcqRight:0, mcqTotal:6, wrong:[], t0:Date.now()};
+  Snd.ensure(); renderStep();
+}
+function next(){ S.idx++; renderStep(); }
+function renderStep(){
+  var st = S.steps[S.idx];
+  if(!st) return finishChapter();
+  renderHud(st);
+  if(st.type === 'mcq') return renderMcq(st);
+  if(st.type === 'match') return renderMatch(st);
+  if(st.type === 'memory') return renderMemory(st);
+}
+
+function chips(st){
+  return '<div class="chips"><span class="pill ' + st.level + '">' + LV[st.level] + '</span>' +
+    (st.ch ? '<span class="chip">فصل ' + fa(st.ch) + ' · ' + CH[st.ch] + '</span>' : '') + '</div>';
+}
+var PRAISE = ['آفرین','عالی بود','احسنت','درست گفتی','دمت گرم','بسیار خوب'];
+var ENCOURAGE = ['نزدیک بود','اشکالی ندارد','این یکی را از دست دادیم'];
+
+function renderMcq(st){
+  var order = st.fixed ? [0,1] : shuffle(st.opts.map(function(_,i){ return i; }));
+  var c = card(
+    chips(st) + '<h2 class="qtext">' + st.q + '</h2>' +
+    '<div class="opts" role="group" aria-label="گزینه‌ها">' +
+    order.map(function(oi, k){
+      return '<button class="opt" type="button" data-o="' + oi + '"><span class="bd">' + LETTERS[k] + '</span><span class="tx">' + st.opts[oi] + '</span></button>';
+    }).join('') + '</div>' +
+    '<div id="fb" aria-live="polite"></div>' +
+    '<div class="actions"><button class="btn" id="nx" type="button" hidden>' + (S.idx === S.steps.length-1 ? 'دیدن کارنامه' : 'پرسش بعدی') + '</button></div>');
+  show(c);
+  var btns = Array.prototype.slice.call(c.querySelectorAll('.opt'));
+  btns.forEach(function(b){
+    b.onclick = function(){
+      Snd.ensure();
+      var oi = +b.getAttribute('data-o'), right = oi === st.a;
+      btns.forEach(function(x){ x.disabled = true; var xo = +x.getAttribute('data-o');
+        if(xo === st.a) x.classList.add('ok'); else if(x === b) x.classList.add('bad'); else x.classList.add('dim'); });
+      award(st.level, st.ch, right ? st.max : 0, st.max, 'mcq');
+      if(!right) S.run.wrong.push({q:st.q, n:st.n, a:st.opts[st.a]});
+      if(right){ S.run.mcqRight++; Snd.clap('light'); spark(c); } else { Snd.wrong(); }
+      $('fb').innerHTML = '<div class="fb' + (right ? '' : ' bad') + '"><strong>' +
+        (right ? pick(PRAISE) + '، ' + esc(S.name) + '! ' : pick(ENCOURAGE) + '. پاسخ درست: ' + st.opts[st.a]) +
+        '</strong><p>' + st.why + '</p></div>';
+      $('nx').hidden = false; $('nx').focus();
+      renderHud(st);
+    };
+  });
+  $('nx').onclick = next;
+}
+
+function renderMatch(st){
+  var n = st.pairs.length, rightOrder = shuffle(st.pairs.map(function(_,i){ return i; }));
+  var mistakes = st.pairs.map(function(){ return 0; }), doneT = {}, doneM = {}, matched = 0, sel = null, attempts = 0;
+  var c = card(
+    '<div class="chips"><span class="pill ' + st.level + '">' + LV[st.level] + '</span><span class="chip">جور کردنی</span></div>' +
+    '<h2 class="nast">' + st.title + '</h2>' +
+    '<p class="lead">یک مفهوم را بزن و بعد توضیح درستش را از ستون کناری انتخاب کن.</p>' +
+    '<div class="mgrid"><div class="mcol"><h4>مفهوم</h4>' +
+    st.pairs.map(function(p,i){ return '<button class="mi" type="button" data-s="t" data-i="' + i + '"><span class="no"></span><span>' + p.t + '</span></button>'; }).join('') +
+    '</div><div class="mcol"><h4>توضیح</h4>' +
+    rightOrder.map(function(i){ return '<button class="mi" type="button" data-s="m" data-i="' + i + '"><span class="no"></span><span>' + st.pairs[i].m + '</span></button>'; }).join('') +
+    '</div></div>' +
+    '<p class="tally"><span>جفت‌های درست: <b id="cnt">' + fa(0) + '</b> از ' + fa(n) + '</span><span>اشتباه‌ها: <b id="mis">' + fa(0) + '</b></span></p>' +
+    '<div id="fb" aria-live="polite"></div>' +
+    '<div class="actions"><button class="btn" id="nx" type="button" hidden>' + (S.idx === S.steps.length-1 ? 'دیدن کارنامه' : 'مرحلهٔ بعد') + '</button></div>');
+  show(c);
+  var items = Array.prototype.slice.call(c.querySelectorAll('.mi'));
+  function find(side, i){ return items.filter(function(b){ return b.getAttribute('data-s') === side && +b.getAttribute('data-i') === i; })[0]; }
+  items.forEach(function(b){
+    b.onclick = function(){
+      Snd.ensure();
+      var side = b.getAttribute('data-s'), i = +b.getAttribute('data-i');
+      if(b.classList.contains('done')) return;
+      if(!sel){ sel = {side:side, i:i, el:b}; b.classList.add('sel'); return; }
+      if(sel.side === side){ sel.el.classList.remove('sel'); sel = {side:side, i:i, el:b}; b.classList.add('sel'); return; }
+      var ti = side === 't' ? i : sel.i, mi = side === 'm' ? i : sel.i, a = sel.el, z = b;
+      a.classList.remove('sel');
+      if(ti === mi){
+        var col = matched % 5; matched++;
+        [a,z].forEach(function(el){ el.classList.add('done'); el.setAttribute('data-c', col); el.querySelector('.no').textContent = fa(matched); el.setAttribute('aria-disabled','true'); });
+        $('cnt').textContent = fa(matched);
+        if(matched < n) Snd.clap('mini');
+        if(matched === n){ finish(); }
+      } else {
+        mistakes[ti]++; attempts++; $('mis').textContent = fa(attempts);
+        [a,z].forEach(function(el){ el.classList.add('wrong'); });
+        Snd.wrong();
+        setTimeout(function(){ [a,z].forEach(function(el){ el.classList.remove('wrong'); }); }, 450);
+      }
+      sel = null;
+    };
+  });
+  function finish(){
+    var earned = 0;
+    st.pairs.forEach(function(p,i){ var e = st.w * (mistakes[i] === 0 ? 1 : 0.5); earned += e; award(st.level, p.ch, e, st.w, 'match'); });
+    items.forEach(function(b){ b.disabled = true; });
+    Snd.clap('mid'); spark(c);
+    $('fb').innerHTML = '<div class="fb"><strong>همهٔ جفت‌ها را پیدا کردی، ' + esc(S.name) + '!</strong><p>' +
+      (attempts === 0 ? 'بدون هیچ اشتباهی؛ امتیاز کامل گرفتی.' : 'با ' + fa(attempts) + ' اشتباه تمام شد. جفت‌های بدون اشتباه امتیاز کامل و بقیه نصف امتیاز گرفتند.') + '</p></div>';
+    $('nx').hidden = false; $('nx').focus(); renderHud(st);
+  }
+  $('nx').onclick = next;
+}
+
+function renderMemory(st){
+  var n = st.pairs.length;
+  var cards = shuffle(st.pairs.flatMap(function(p,i){ return [{pid:i, k:'t', text:p.t},{pid:i, k:'m', text:p.m}]; }));
+  var phase = 'study', open = [], matchedPairs = {}, nMatched = 0, attempts = 0, lock = false, left = st.study;
+  var miss = st.pairs.map(function(){ return 0; });
+  var c = card(
+    '<div class="chips"><span class="pill ' + st.level + '">' + LV[st.level] + '</span><span class="chip">بازی حافظه</span></div>' +
+    '<h2 class="nast">' + st.title + '</h2>' +
+    '<div class="timer" id="tm"><span class="num" id="tnum">' + fa(left) + '</span><span id="tmsg">به ذهن بسپار! هر مفهوم (کارت آبی تیره) با یک توضیح (کارت زرد) جفت است.</span>' +
+    '<button class="btn sm" id="rdy" type="button" style="margin-inline-start:auto">آماده‌ام</button></div>' +
+    '<div class="mem" id="mem">' +
+    cards.map(function(cd, ix){
+      return '<button class="mcard up" type="button" data-ix="' + ix + '" disabled aria-label="' + esc(cd.text) + '"><span class="mc-in">' +
+        '<span class="mc-face mc-back"></span><span class="mc-face mc-front ' + cd.k + '">' + cd.text + '</span></span></button>';
+    }).join('') + '</div>' +
+    '<p class="tally" id="tly" hidden><span>جفت‌های پیدا‌شده: <b id="cnt">' + fa(0) + '</b> از ' + fa(n) + '</span><span>تلاش‌ها: <b id="att">' + fa(0) + '</b></span></p>' +
+    '<div id="fb" aria-live="polite"></div>' +
+    '<div class="actions"><button class="btn alt sm" id="giveup" type="button" hidden>نمایش پاسخ‌ها و ادامه</button>' +
+    '<button class="btn" id="nx" type="button" hidden>' + (S.idx === S.steps.length-1 ? 'دیدن کارنامه' : 'مرحلهٔ بعد') + '</button></div>');
+  show(c);
+  var els = Array.prototype.slice.call(c.querySelectorAll('.mcard'));
+  S.timer = setInterval(function(){
+    left--; if(left <= 0){ begin(); } else { $('tnum').textContent = fa(left); }
+  }, 1000);
+  $('rdy').onclick = begin;
+  function begin(){
+    if(phase !== 'study') return;
+    phase = 'play'; clearTimer();
+    els.forEach(function(el){ el.classList.remove('up'); el.disabled = false; });
+    $('tm').innerHTML = '<span id="tmsg">حالا جفت‌ها را پیدا کن: دو کارت را بزن تا باز شوند.</span>';
+    $('tly').hidden = false;
+  }
+  els.forEach(function(el){
+    el.onclick = function(){
+      if(phase !== 'play' || lock) return;
+      var ix = +el.getAttribute('data-ix'), cd = cards[ix];
+      if(el.classList.contains('up') || matchedPairs[cd.pid]) return;
+      Snd.ensure();
+      el.classList.add('up'); open.push({el:el, cd:cd});
+      if(open.length < 2) return;
+      attempts++; $('att').textContent = fa(attempts);
+      var A = open[0], B = open[1]; open = [];
+      if(A.cd.pid === B.cd.pid && A.cd.k !== B.cd.k){
+        matchedPairs[A.cd.pid] = true; nMatched++;
+        [A.el, B.el].forEach(function(x){ x.classList.add('hit'); });
+        $('cnt').textContent = fa(nMatched);
+        if(nMatched < n) Snd.clap('mini'); else finish(false);
+      } else {
+        miss[A.cd.pid]++; miss[B.cd.pid]++; lock = true; Snd.wrong();
+        setTimeout(function(){ A.el.classList.remove('up'); B.el.classList.remove('up'); lock = false; }, 1000);
+        if(attempts >= n*3 && !$('giveup').dataset.shown){ $('giveup').hidden = false; $('giveup').dataset.shown = '1'; }
+      }
+    };
+  });
+  $('giveup').onclick = function(){
+    if(phase !== 'play') return;
+    els.forEach(function(el){ el.classList.add('up'); el.disabled = true; });
+    finish(true);
+  };
+  function finish(gaveUp){
+    phase = 'done'; $('giveup').hidden = true;
+    var tot = 0;
+    st.pairs.forEach(function(p,i){
+      var e = matchedPairs[i] ? st.w * Math.max(0, 1 - 0.25*miss[i]) : 0; tot += e;
+      award(st.level, p.ch, e, st.w, 'memory');
+    });
+    if(!gaveUp){ Snd.clap('mid'); spark(c); }
+    $('fb').innerHTML = '<div class="fb' + (gaveUp ? ' bad' : '') + '"><strong>' +
+      (gaveUp ? 'پاسخ‌ها را دیدی؛ این بار امتیازی برای بازی نگرفتی.' : 'آفرین ' + esc(S.name) + '! همهٔ جفت‌ها را پیدا کردی.') + '</strong><p>' +
+      (gaveUp ? 'مفهوم‌ها و توضیح‌هایشان را یک بار دیگر بخوان تا در ذهنت بنشیند.' : 'با ' + fa(attempts) + ' تلاش؛ کمترین تلاش ممکن ' + fa(n) + ' است. هرچه بهتر به خاطر بسپاری، تلاش کمتری لازم است.') + '</p></div>';
+    $('nx').hidden = false; $('nx').focus(); renderHud(st);
+  }
+  $('nx').onclick = next;
+}
+function confetti(){
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cv = document.createElement('canvas'); cv.className = 'confetti'; document.body.appendChild(cv);
+  var ctx = cv.getContext('2d'), W = cv.width = innerWidth, H = cv.height = innerHeight, cols = ['#d8a93b','#19b3a3','#f3dc91','#2a55b8','#fbf8ee'];
+  var P = []; for(var i=0;i<140;i++) P.push({x:Math.random()*W, y:-Math.random()*H*0.6, w:6+Math.random()*7, h:9+Math.random()*9, vy:2+Math.random()*3.5, vx:-1.5+Math.random()*3, r:Math.random()*6, vr:-.2+Math.random()*.4, c:pick(cols)});
+  var t0 = performance.now();
+  (function loop(t){
+    var el = t - t0; ctx.clearRect(0,0,W,H);
+    P.forEach(function(p){ p.x += p.vx; p.y += p.vy; p.r += p.vr; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.globalAlpha = Math.max(0, 1 - el/4200); ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); });
+    if(el < 4300) requestAnimationFrame(loop); else cv.remove();
+  })(t0);
+}
+function gradeInfo(g){
+  if(g >= 18) return 'عالی';
+  if(g >= 15) return 'خیلی خوب';
+  if(g >= 12) return 'خوب';
+  if(g >= 10) return 'قابل قبول';
+  return 'نیازمند تلاش بیشتر';
+}
+function shamsi(){
+  try{ return new Intl.DateTimeFormat('fa-IR-u-ca-persian', {dateStyle:'long'}).format(new Date()); }catch(e){ return ''; }
+}
+
+function fbText(g, nm){
+  if(g >= 18) return nm + ' عزیز، کارنامهٔ درخشانی داری! این فصل را عالی فهمیده‌ای.';
+  if(g >= 15) return nm + ' عزیز، نتیجهٔ بسیار خوبی گرفتی. با مرور چند نکتهٔ کوچک می‌توانی نمرهٔ عالی بگیری.';
+  if(g >= 12) return nm + ' عزیز، پایهٔ خوبی داری. نکته‌هایی که اشتباه کردی را دوباره بخوان تا نمره‌ات بالاتر برود.';
+  if(g >= 10) return nm + ' عزیز، قبول شدی و این شروع خوبی است. نکته‌های آموزشی فصل را یک بار دیگر بخوان و آزمون را تکرار کن.';
+  return nm + ' عزیز، نگران نباش. نکته‌های این فصل را با دقت دوباره بخوان و آزمون را از نو بده؛ هر بار مرور یادگیری را محکم‌تر می‌کند.';
+}
+function finishChapter(){
+  clearTimer(); renderHud(null);
+  var r = S.run, ch = r.c, e = {e:0, m:0}, m = {e:0, m:0};
+  r.log.forEach(function(l){ var t = l.level === 'easy' ? e : m; t.e += l.earned; t.m += l.max; });
+  S.res[ch] = {g:r4(r.earned/CMAX*20), earned:r.earned, easy:e, med:m, wrong:r.wrong, right:r.mcqRight, total:r.mcqTotal, secs:Math.max(1, Math.round((Date.now()-r.t0)/1000))};
+  showChReport(ch, true);
+}
+function showChReport(ch, fresh){
+  clearTimer(); renderHud(null); S.cur = ch;
+  var R = S.res[ch], g = R.g, nm = esc(S.name || 'دانش‌آموز'), mm = Math.floor(R.secs/60), ss = R.secs % 60;
+  var ep = R.easy.e/R.easy.m*100, mp = R.med.e/R.med.m*100;
+  var RAD = 78, CIRC = 2*Math.PI*RAD, frac = Math.max(0, Math.min(1, g/20));
+  var wr = R.wrong.length
+    ? '<ul class="rev">' + R.wrong.map(function(w){ return '<li><span class="rq">' + w.q + '</span><span class="ra">پاسخ درست: ' + w.a + '</span>' +
+        '<button class="btn alt sm" type="button" data-n="' + w.n + '">مرور نکتهٔ ' + fa(w.n) + '</button></li>'; }).join('') + '</ul>'
+    : '<p class="lead" style="margin:6px 0 0">همهٔ پرسش‌های چهارگزینه‌ای را درست پاسخ دادی. آفرین!</p>';
+  var fb = fbText(g, nm);
+  if(ep - mp >= 25) fb += ' در پرسش‌های متوسط بیشتر تمرین کن.';
+  var c = card(
+    '<div class="res-head"><div class="chips"><span class="chip">کارنامهٔ فصل ' + fa(ch) + '</span></div><h2 class="nast">' + CH[ch] + '</h2><div class="nm">' + nm + '</div><div class="dt">' + shamsi() + '</div>' +
+    '<div class="ring"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="' + RAD + '" fill="none" stroke="#e8e1c9" stroke-width="14"/>' +
+    '<circle id="arc" cx="90" cy="90" r="' + RAD + '" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + CIRC.toFixed(1) + '" stroke-dashoffset="' + CIRC.toFixed(1) + '" style="transition:stroke-dashoffset 1.3s cubic-bezier(.2,.8,.2,1)"/>' +
+    '<defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19b3a3"/><stop offset="1" stop-color="#d8a93b"/></linearGradient></defs></svg>' +
+    '<div class="val"><div class="big">' + fa(g) + '</div><div class="of">از ۲۰</div></div></div><span class="grade">' + gradeInfo(g) + '</span></div>' +
+    '<div class="stats"><div class="stat"><b>' + fa(R.right) + ' از ' + fa(R.total) + '</b><span>پاسخ درست چهارگزینه‌ای</span></div>' +
+    '<div class="stat"><b>' + fa(r4(R.earned)) + ' از ' + fa(CMAX) + '</b><span>امتیاز فصل</span></div>' +
+    '<div class="stat"><b>' + fa(mm) + ':' + (ss < 10 ? '۰' : '') + fa(ss) + '</b><span>زمان آزمون</span></div></div>' +
+    '<div class="sec"><h3 class="nast">عملکرد در دو سطح</h3><div class="rows">' + row('سطح آسان (' + fa(r4(R.easy.e)) + ' از ' + fa(R.easy.m) + ')', ep) + row('سطح متوسط (' + fa(r4(R.med.e)) + ' از ' + fa(R.med.m) + ')', mp) + '</div></div>' +
+    '<div class="sec"><h3 class="nast">نکته‌هایی که باید مرور کنی</h3>' + wr + '</div>' +
+    '<div class="fbk"><b>بازخورد:</b> ' + fb + '</div>' +
+    '<div class="seal"><svg viewBox="0 0 34 34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="18" height="18"/><rect x="8" y="8" width="18" height="18" transform="rotate(45 17 17)"/><circle cx="17" cy="17" r="3.5"/></g></svg><span>طراح سوال: فهیمه قاسمی · دبیرستان حلیمه سعدیه</span></div>' +
+    '<div class="actions" style="justify-content:center">' + (ch < 7 ? '<button class="btn" id="nxc" type="button">فصل ' + fa(ch+1) + '</button>' : '') +
+    '<button class="btn alt" id="retry" type="button">تکرار آزمون این فصل</button><button class="btn alt" id="rn" type="button">خواندن دوبارهٔ نکته‌ها</button>' +
+    '<button class="btn alt" id="menu" type="button">فهرست فصل‌ها</button><button class="btn alt" id="all" type="button">کارنامهٔ کل</button></div>');
+  show(c);
+  animateBars(c);
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ $('arc').style.strokeDashoffset = (CIRC*(1-frac)).toFixed(1); }); });
+  Array.prototype.forEach.call(c.querySelectorAll('.rev button'), function(b){ b.onclick = function(){ renderNotes(ch, +b.getAttribute('data-n') - 1, true); }; });
+  if($('nxc')) $('nxc').onclick = function(){ renderChIntro(ch+1); };
+  $('retry').onclick = function(){ startQuiz(ch); };
+  $('rn').onclick = function(){ renderNotes(ch, 0, false); };
+  $('menu').onclick = renderHome;
+  $('all').onclick = renderOverall;
+  if(fresh){ Snd.clap(g >= 15 ? 'big' : (g >= 10 ? 'mid' : 'light')); if(g >= 15) confetti(); }
+}
+
+function renderOverall(){
+  clearTimer(); renderHud(null); S.onKey = null;
+  var done = Object.keys(S.res).map(Number).sort(), nm = esc(S.name || 'دانش‌آموز');
+  if(!done.length){ toast('هنوز آزمون هیچ فصلی را نداده‌ای'); return; }
+  var tot = 0, mx = 0, strong = [], weak = [];
+  done.forEach(function(k){ tot += S.res[k].earned; mx += CMAX; var p = S.res[k].earned/CMAX*100; S.res[k].pc = p; if(p >= 75) strong.push(k); else if(p < 60) weak.push(k); });
+  var g = r4(tot/mx*20), RAD = 78, CIRC = 2*Math.PI*RAD, frac = Math.max(0, Math.min(1, g/20));
+  var rows = [1,2,3,4,5,6,7].map(function(k){
+    return S.res[k] ? row('فصل ' + fa(k) + ' · ' + CH[k], S.res[k].pc, tagFor(S.res[k].pc))
+      : '<div class="row off"><div class="lbl">فصل ' + fa(k) + ' · ' + CH[k] + '<span class="tag n">انجام نشده</span></div></div>';
+  }).join('');
+  var li = function(a){ return '<ul>' + a.map(function(k){ return '<li>فصل ' + fa(k) + ': ' + CH[k] + '</li>'; }).join('') + '</ul>'; };
+  var fb = fbText(g, nm) + (done.length < 7 ? ' هنوز ' + fa(7 - done.length) + ' فصل مانده است؛ کارنامهٔ کل با هر فصل کامل‌تر می‌شود.' : ' هر هفت فصل را تمام کردی. آفرین!');
+  var sum = 'کارنامهٔ آزمون علوم نهم\nنام: ' + (S.name || '-') + '\nفصل‌های انجام‌شده: ' + done.map(fa).join('، ') + '\nنمرهٔ کل: ' + fa(g) + ' از ۲۰ (' + gradeInfo(g) + ')\n' +
+    done.map(function(k){ return 'فصل ' + fa(k) + ' ' + CH[k] + ': ' + fa(S.res[k].g) + ' از ۲۰'; }).join('\n') + '\nنقاط قوت: ' + (strong.length ? strong.map(function(k){ return 'فصل ' + fa(k); }).join('، ') : 'ندارد') +
+    '\nنقاط ضعف: ' + (weak.length ? weak.map(function(k){ return 'فصل ' + fa(k); }).join('، ') : 'ندارد') + '\nطراح سوال: فهیمه قاسمی، دبیرستان حلیمه سعدیه';
+  var c = card(
+    '<div class="res-head"><div class="chips"><span class="chip">کارنامهٔ کل</span></div><h2 class="nast">کارنامهٔ آزمون علوم نهم</h2><div class="nm">' + nm + '</div><div class="dt">' + shamsi() + '</div>' +
+    '<div class="ring"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="' + RAD + '" fill="none" stroke="#e8e1c9" stroke-width="14"/>' +
+    '<circle id="arc" cx="90" cy="90" r="' + RAD + '" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + CIRC.toFixed(1) + '" stroke-dashoffset="' + CIRC.toFixed(1) + '" style="transition:stroke-dashoffset 1.3s cubic-bezier(.2,.8,.2,1)"/>' +
+    '<defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19b3a3"/><stop offset="1" stop-color="#d8a93b"/></linearGradient></defs></svg>' +
+    '<div class="val"><div class="big">' + fa(g) + '</div><div class="of">از ۲۰</div></div></div><span class="grade">' + gradeInfo(g) + '</span></div>' +
+    '<div class="sec"><h3 class="nast">عملکرد در هر فصل</h3><div class="rows">' + rows + '</div></div>' +
+    '<div class="two"><div class="box s"><h3>نقاط قوت</h3>' + (strong.length ? li(strong) : '<p style="margin:0;font-size:14.5px">هنوز فصلی با تسلط بالای ۷۵٪ نداری؛ با مرور به آن می‌رسی.</p>') + '</div>' +
+    '<div class="box w"><h3>نقاط ضعف</h3>' + (weak.length ? li(weak) + '<p style="margin:8px 0 0;font-size:13.5px;color:#6e1f1b">پیشنهاد: نکته‌های این فصل‌ها را دوباره بخوان.</p>' : '<p style="margin:0;font-size:14.5px">فصلی با ضعف جدی نداری. آفرین!</p>') + '</div></div>' +
+    '<div class="fbk"><b>بازخورد:</b> ' + fb + '</div>' +
+    '<div class="seal"><svg viewBox="0 0 34 34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="18" height="18"/><rect x="8" y="8" width="18" height="18" transform="rotate(45 17 17)"/><circle cx="17" cy="17" r="3.5"/></g></svg><span>طراح سوال: فهیمه قاسمی · دبیرستان حلیمه سعدیه</span></div>' +
+    '<div class="actions" style="justify-content:center"><button class="btn" id="menu" type="button">فهرست فصل‌ها</button><button class="btn alt" id="copy" type="button">کپی متن کارنامه</button></div><div id="cb"></div>');
+  show(c); animateBars(c);
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ $('arc').style.strokeDashoffset = (CIRC*(1-frac)).toFixed(1); }); });
+  $('menu').onclick = renderHome;
+  $('copy').onclick = function(){
+    function fallback(){ $('cb').innerHTML = '<textarea class="copybox" id="ta" readonly></textarea>'; var ta = $('ta'); ta.value = sum; ta.focus(); ta.select(); }
+    try{ navigator.clipboard.writeText(sum).then(function(){ toast('متن کارنامه کپی شد'); }, fallback); }catch(e){ fallback(); }
+  };
+}
+
+renderHome();
+
+})();
+</script>
